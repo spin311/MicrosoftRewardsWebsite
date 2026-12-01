@@ -32,7 +32,15 @@ Sponsor me on GitHub, or donate with PayPal or any credit card:
 
 [![Donate with PayPal button](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/donate/?hosted_button_id=4WXEWMN3QGLGY)
 
+### Sponsors
 
+Thank you to everyone who sponsors these extensions on [GitHub Sponsors](https://github.com/sponsors/spin311):
+
+- ThudMackie
+
+### Past sponsors
+
+- Borsckor
 
 ## Features
 
