@@ -34,15 +34,20 @@ Sponsor me on GitHub, or donate with PayPal or any credit card:
 
 ### Sponsors
 
-<!-- Sizes follow the GitHub Sponsors tiers: $15 a month gets its own row above this one (120px, name with a
-     link or logo), $5 a month goes in this row (80px), $50 one time goes under Past sponsors (56px). -->
+<!-- Cards follow the GitHub Sponsors tiers. Bigger tiers get a bigger picture and name, and can add a message and a link.
+     $15 a month: own row above the $5 row. Picture 120px (s=240), name in <b>, cell width 200.
+     $5 a month: this row. Picture 64px (s=128), name in <sub>, cell width 96. Name and picture only.
+     $50 one time: under Past sponsors. Picture 96px (s=192), name in <b>, cell width 180.
+     Message and link ($15 a month and $50 one time only): one short line in the sponsor's words, read before adding.
+     Put it after the name's </a>: <br><sub>Their message</sub><br><sub><a href="https://example.com">example.com</a></sub>
+     Every <td> gets valign="top" so the cards in a row line up. -->
 
 These people keep my extensions free and maintained. Thank you! [Become a sponsor](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme) to join them.
 
 <table>
   <tr>
-    <td align="center" width="120">
-      <a href="https://github.com/ThudMackie"><img src="https://avatars.githubusercontent.com/u/354200217?v=4&s=160" width="80" height="80" alt="ThudMackie"><br><sub><b>ThudMackie</b></sub></a>
+    <td align="center" valign="top" width="96">
+      <a href="https://github.com/ThudMackie"><img src="https://avatars.githubusercontent.com/u/354200217?v=4&s=128" width="64" height="64" alt="ThudMackie"><br><sub>ThudMackie</sub></a>
     </td>
   </tr>
 </table>
@@ -51,8 +56,8 @@ These people keep my extensions free and maintained. Thank you! [Become a sponso
 
 <table>
   <tr>
-    <td align="center" width="100">
-      <a href="https://github.com/Borsckor"><img src="https://avatars.githubusercontent.com/u/131564239?v=4&s=112" width="56" height="56" alt="Borsckor"><br><sub>Borsckor</sub></a>
+    <td align="center" valign="top" width="180">
+      <a href="https://github.com/Borsckor"><img src="https://avatars.githubusercontent.com/u/131564239?v=4&s=192" width="96" height="96" alt="Borsckor"><br><b>Borsckor</b></a>
     </td>
   </tr>
 </table>
