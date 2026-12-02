@@ -34,13 +34,28 @@ Sponsor me on GitHub, or donate with PayPal or any credit card:
 
 ### Sponsors
 
-Thank you to everyone who sponsors these extensions on [GitHub Sponsors](https://github.com/sponsors/spin311):
+<!-- Sizes follow the GitHub Sponsors tiers: $15 a month gets its own row above this one (120px, name with a
+     link or logo), $5 a month goes in this row (80px), $50 one time goes under Past sponsors (56px). -->
 
-- ThudMackie
+These people keep my extensions free and maintained. Thank you! [Become a sponsor](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme) to join them.
 
-### Past sponsors
+<table>
+  <tr>
+    <td align="center" width="120">
+      <a href="https://github.com/ThudMackie"><img src="https://avatars.githubusercontent.com/u/354200217?v=4&s=160" width="80" height="80" alt="ThudMackie"><br><sub><b>ThudMackie</b></sub></a>
+    </td>
+  </tr>
+</table>
 
-- Borsckor
+#### Past sponsors
+
+<table>
+  <tr>
+    <td align="center" width="100">
+      <a href="https://github.com/Borsckor"><img src="https://avatars.githubusercontent.com/u/131564239?v=4&s=112" width="56" height="56" alt="Borsckor"><br><sub>Borsckor</sub></a>
+    </td>
+  </tr>
+</table>
 
 ## Features
 
