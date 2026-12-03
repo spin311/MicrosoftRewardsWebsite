@@ -34,15 +34,26 @@ Sponsor me on GitHub, or donate with PayPal or any credit card:
 
 ### Sponsors
 
-<!-- Cards follow the GitHub Sponsors tiers. Bigger tiers get a bigger picture and name, and can add a message and a link.
-     $15 a month: own row above the $5 row. Picture 120px (s=240), name in <b>, cell width 200.
-     $5 a month: this row. Picture 64px (s=128), name in <sub>, cell width 96. Name and picture only.
-     $50 one time: under Past sponsors. Picture 96px (s=192), name in <b>, cell width 180.
-     Message and link ($15 a month and $50 one time only): one short line in the sponsor's words, read before adding.
-     Put it after the name's </a>: <br><sub>Their message</sub><br><sub><a href="https://example.com">example.com</a></sub>
+<!-- Cards follow the GitHub Sponsors tiers.
+     Top row, $15 a month: picture 120px (s=240), name in <b>, cell width 200, optional message and link.
+       The open-spot card stays last in this row.
+     Second row, $5 a month: picture 64px (s=128), name in <sub>, cell width 96. Name and picture only.
+     Past sponsors, $50 or more once (GitHub Sponsors or PayPal): picture 96px (s=192), name in <b>, cell width 180,
+       optional message and link. A PayPal donor without a GitHub name gets a card without a picture.
+     Messages and links come through svitspindler.com/contact or a PayPal note. One short line in the sponsor's words,
+       read before adding. Put it after the name's </a>:
+       <br><sub>Their message</sub><br><sub><a href="https://example.com">example.com</a></sub>
      Every <td> gets valign="top" so the cards in a row line up. -->
 
 These people keep my extensions free and maintained. Thank you! [Become a sponsor](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme) to join them.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="200">
+      <a href="https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme-spot"><img src=".github/assets/sponsor-spot.svg" width="120" height="120" alt="Open sponsor spot"><br><b>Your name here</b></a><br><sub>with your own message and link</sub>
+    </td>
+  </tr>
+</table>
 
 <table>
   <tr>
@@ -61,6 +72,16 @@ These people keep my extensions free and maintained. Thank you! [Become a sponso
     </td>
   </tr>
 </table>
+
+#### What sponsors get
+
+Hundreds of people open these repos every week, so your card gets seen.
+
+- **$5 a month:** your name and picture here and in the READMEs of my other two extensions.
+- **$15 a month:** the top spot in all three READMEs. The biggest card, your name in bold, and your own message and link under it: your project, your channel, or just a hello.
+- **$50 once**, with [GitHub Sponsors](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme) or [PayPal](https://www.paypal.com/donate/?hosted_button_id=4WXEWMN3QGLGY): a big card under Past sponsors, with your own message and link. It stays there.
+
+Send your message and link through the [contact form on my site](https://svitspindler.com/contact), or write them in the PayPal note. I read each one and add it by hand.
 
 ## Features
 
