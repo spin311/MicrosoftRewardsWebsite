@@ -50,7 +50,7 @@ These people keep my extensions free and maintained. Thank you! [Become a sponso
 <table>
   <tr>
     <td align="center" valign="top" width="200">
-      <a href="https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme-spot"><img src=".github/assets/sponsor-spot.svg" width="120" height="120" alt="Open sponsor spot"><br><b>Your name here</b></a><br><sub>with your own message and link</sub>
+      <a href="https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme-spot"><img src=".github/assets/sponsor-spot.svg" width="120" height="120" alt="Open sponsor spot"><br><b>Your name here</b></a><br><sub>your message and link</sub>
     </td>
   </tr>
 </table>
