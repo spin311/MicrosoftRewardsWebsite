@@ -12,10 +12,10 @@
     "message": "MàJ"
   },
   "sponsorButton": {
-    "message": "Soutenir"
+    "message": "Don"
   },
   "sponsorButtonTooltip": {
-    "message": "Vous aimez l’extension ? Soutenez-la dès 2 $$ US par mois, ou dès 5 $$ US par mois pour voir votre nom dans le README."
+    "message": "Vous aimez l’extension ? Faites un don ponctuel ou mensuel. Dès 5 $$ US par mois, votre nom figure dans le README."
   },
   "getRewardsButton": {
     "message": "Obtenir les récompenses"
@@ -215,13 +215,10 @@
     }
   },
   "sponsorCardBody": {
-    "message": "Gratuite et développée sur mon temps libre. Votre soutien permet de la maintenir à jour quand Bing change."
+    "message": "Gratuite et développée sur mon temps libre. Vos dons permettent de la maintenir à jour quand Bing change."
   },
   "sponsorCardButton": {
-    "message": "Soutenir dès 2 $$ US"
-  },
-  "sponsorCardButtonTooltip": {
-    "message": "Sur GitHub, mensuel ou ponctuel"
+    "message": "Faire un don dès 2 $$ US"
   },
   "footerRewardsLink": {
     "message": "Rewards"

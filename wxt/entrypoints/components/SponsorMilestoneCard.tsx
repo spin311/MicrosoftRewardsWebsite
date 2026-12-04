@@ -26,8 +26,7 @@ export default function SponsorMilestoneCard({ completedRuns, onSponsor, onDismi
             onDismiss={onDismiss}
             isSponsor
             action={
-                <button type="button" className="prompt-card-button prompt-card-button--sponsor" onClick={onSponsor}
-                        title={t('sponsorCardButtonTooltip')}>
+                <button type="button" className="prompt-card-button prompt-card-button--sponsor" onClick={onSponsor}>
                     <HeartIcon size={13} />
                     {t('sponsorCardButton')}
                 </button>

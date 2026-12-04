@@ -30,6 +30,13 @@ async function flushPendingWork(): Promise<void> {
   await vi.advanceTimersByTimeAsync(0);
 }
 
+// Startup also sets the uninstall address, which needs these browser APIs.
+function stubLifecycleApis() {
+  vi.spyOn(fakeBrowser.runtime, 'getManifest').mockReturnValue({ version: '3.5.0' } as any);
+  vi.spyOn(fakeBrowser.i18n, 'getUILanguage').mockReturnValue('pt-BR');
+  return vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
+}
+
 async function seed(values: Record<string, unknown>): Promise<void> {
   await setStorageItems(
     { active: true, autoDaily: true, searches: 5, timeout: 60, closeTime: 5, ...values },
@@ -126,9 +133,46 @@ describe('handleStartup', () => {
   beforeEach(() => {
     fakeBrowser.reset();
     vi.restoreAllMocks();
+    stubLifecycleApis();
     vi.useFakeTimers();
   });
   afterEach(() => vi.useRealTimers());
+
+  const startupUninstallUrl = (installed?: string) =>
+    'https://svitspindler.com/uninstall?extension=Microsoft+Automatic+Rewards&v=3.5.0&browser=chrome&lang=pt-BR' +
+    (installed ? `&installed=${installed}` : '');
+
+  it('sets the uninstall address on startup without opening a tab', async () => {
+    const urls = trackCreatedTabs();
+    const setUninstallURL = stubLifecycleApis();
+
+    await handleStartup();
+
+    expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith(startupUninstallUrl());
+    expect(urls).toEqual([]);
+  });
+
+  it('passes the saved install date when it sets the address on startup', async () => {
+    trackCreatedTabs();
+    const setUninstallURL = stubLifecycleApis();
+    await setStorageItems({ installedOn: '2026-12-01' }, StorageValues.LOCAL);
+
+    await handleStartup();
+
+    expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith(startupUninstallUrl('2026-12-01'));
+  });
+
+  it('logs a refused uninstall address on startup and still arms the alarm', async () => {
+    trackCreatedTabs();
+    vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockRejectedValue(new Error('not supported'));
+    const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await seed({ active: true, autoDaily: false });
+
+    await expect(handleStartup()).resolves.toBeUndefined();
+
+    expect(logError).toHaveBeenCalled();
+    expect(await fakeBrowser.alarms.get('dailyCheck')).toBeDefined();
+  });
 
   // The automatic daily run is the path users actually hit, so the "Daily set"
   // toggle has to be honoured there too, not just on the popup's button.
@@ -212,34 +256,103 @@ describe('handleInstallOrUpdate', () => {
     expect(await getStorageItem<boolean>('claimPoints', StorageValues.SYNC)).toBe(false);
   });
 
-  // The uninstall page is no longer checked, so uninstalling opens nothing.
-  it('sets no uninstall page on install', async () => {
-    trackCreatedTabs();
-    const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
+  describe('uninstall address and welcome tab', () => {
+    const WELCOME_URL = 'https://svitspindler.com/microsoft-automatic-rewards?welcome=1';
+    const TODAY = '2026-12-04';
+    const VERSION = '3.5.0';
+    const LANG = 'pt-BR';
 
-    await handleInstallOrUpdate({ reason: 'install' });
+    beforeEach(() => {
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date(`${TODAY}T12:00:00Z`));
+      vi.spyOn(fakeBrowser.runtime, 'getManifest').mockReturnValue({ version: VERSION } as any);
+      vi.spyOn(fakeBrowser.i18n, 'getUILanguage').mockReturnValue(LANG);
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
 
-    expect(setUninstallURL).not.toHaveBeenCalled();
+    function uninstallUrl(installed?: string): string {
+      const params = new URLSearchParams({
+        extension: 'Microsoft Automatic Rewards',
+        v: VERSION,
+        browser: 'chrome',
+        lang: LANG,
+      });
+      if (installed) params.set('installed', installed);
+      return `https://svitspindler.com/uninstall?${params.toString()}`;
+    }
+
+    it('on install sets the uninstall address, saves the install date and opens the welcome tab', async () => {
+      const urls = trackCreatedTabs();
+      const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
+
+      await handleInstallOrUpdate({ reason: 'install' });
+      await vi.advanceTimersByTimeAsync(1000);
+
+      expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith(uninstallUrl(TODAY));
+      expect(urls).toEqual([WELCOME_URL]);
+      expect(await getStorageItem<string>('installedOn', StorageValues.LOCAL)).toBe(TODAY);
+    });
+
+    it('on update without an install date sets an address without installed and opens no tab', async () => {
+      const urls = trackCreatedTabs();
+      const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
+
+      await handleInstallOrUpdate({ reason: 'update' });
+      await vi.advanceTimersByTimeAsync(2000);
+
+      expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith(uninstallUrl());
+      expect(setUninstallURL.mock.calls[0][0]).not.toContain('installed');
+      expect(urls).toEqual([]);
+    });
+
+    it('on update passes the saved install date', async () => {
+      await setStorageItems({ installedOn: '2026-12-01' }, StorageValues.LOCAL);
+      const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
+
+      await handleInstallOrUpdate({ reason: 'update' });
+
+      expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith(uninstallUrl('2026-12-01'));
+    });
+
+    it('on install still seeds defaults and opens the tab when setUninstallURL rejects', async () => {
+      const urls = trackCreatedTabs();
+      vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockRejectedValue(new Error('not supported'));
+      const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      await expect(handleInstallOrUpdate({ reason: 'install' })).resolves.toBeUndefined();
+      await vi.advanceTimersByTimeAsync(1000);
+
+      expect(await getStorageItem<boolean>('openFirstResult', StorageValues.SYNC)).toBe(false);
+      expect(urls).toEqual([WELCOME_URL]);
+      expect(logError).toHaveBeenCalled();
+    });
+
+    it('on install keeps the uninstall address and defaults when tabs.create rejects, and logs it', async () => {
+      const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
+      vi.spyOn(fakeBrowser.tabs, 'create').mockRejectedValue(new Error('refused'));
+      const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      await expect(handleInstallOrUpdate({ reason: 'install' })).resolves.toBeUndefined();
+      await vi.advanceTimersByTimeAsync(1000);
+
+      expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith(uninstallUrl(TODAY));
+      expect(await getStorageItem<boolean>('openFirstResult', StorageValues.SYNC)).toBe(false);
+      expect(logError).toHaveBeenCalledOnce();
+    });
   });
 
-  // The browser keeps the uninstall URL that versions up to 3.2.0 set at install,
-  // so an update has to clear it ('' = open nothing).
-  it('clears the uninstall page an older version set, on update', async () => {
-    const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
-
-    await handleInstallOrUpdate({ reason: 'update' });
-
-    expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith('');
-  });
-
-  // Clearing is tidy-up: if the browser refuses, the update must still badge "New".
-  it('still badges "New" on update when clearing the uninstall page fails', async () => {
+  // Setting it is best effort: if the browser refuses, the update must still badge "New".
+  it('still badges "New" on update when setting the uninstall page fails', async () => {
     vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockRejectedValue(new Error('not supported'));
+    const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
     const setBadgeText = vi.spyOn(fakeBrowser.action, 'setBadgeText');
 
     await expect(handleInstallOrUpdate({ reason: 'update' })).resolves.toBeUndefined();
 
     expect(setBadgeText).toHaveBeenCalledWith(expect.objectContaining({ text: 'New' }));
+    expect(logError).toHaveBeenCalled();
   });
 });
 
@@ -296,6 +409,7 @@ describe('handleDailyCheckAlarm', () => {
   beforeEach(() => {
     fakeBrowser.reset();
     vi.restoreAllMocks();
+    stubLifecycleApis();
     vi.useFakeTimers();
   });
   afterEach(() => vi.useRealTimers());

@@ -5,12 +5,15 @@ import { StorageValues } from '@/entrypoints/enums/storageValues';
 import { toInt } from '@/entrypoints/utils/search';
 import { DEFAULTS } from '@/entrypoints/utils/settings';
 import { setBadgeText } from '@/entrypoints/utils/browserAction';
-import { t } from '@/entrypoints/utils/i18n';
+import { t, uiLocale } from '@/entrypoints/utils/i18n';
+import { buildUninstallUrl, detectBrowser, todayUtc } from '@/entrypoints/utils/lifecycleUrls';
 import { openDailyRewards } from './dailyRewards';
 import { startSearches, stopSearches } from './searchRunner';
 import { clearTrackedTabs } from './tabCleanup';
 
-const WEBSITE_URL = 'https://svitspindler.com/microsoft-automatic-rewards';
+const WEBSITE_URL = 'https://svitspindler.com/microsoft-automatic-rewards?welcome=1';
+const EXTENSION_NAME = 'Microsoft Automatic Rewards';
+const INSTALLED_ON_KEY = 'installedOn';
 
 const DAILY_CHECK_ALARM = 'dailyCheck';
 // onStartup only fires when the browser actually launches, so a long-lived
@@ -124,8 +127,26 @@ export function watchDailyFeatureToggles(): void {
     storage.watch<boolean>('sync:claimPoints', () => void scheduleDailyCheckAlarm());
 }
 
+// Tells the website who uninstalled (version, browser, language, install date).
+// Best effort: a browser that refuses must not stop the rest of install or update.
+async function setUninstallPage(installed: string | undefined): Promise<void> {
+    try {
+        const url = buildUninstallUrl({
+            extension: EXTENSION_NAME,
+            version: browser.runtime.getManifest().version,
+            browser: detectBrowser(navigator.userAgent, import.meta.env.FIREFOX),
+            lang: uiLocale(),
+            installed,
+        });
+        await browser.runtime.setUninstallURL(url);
+    } catch (error) {
+        console.error('Could not set the uninstall page', error);
+    }
+}
+
 export async function handleInstallOrUpdate(details: { reason: string }): Promise<void> {
     if (details.reason === 'install') {
+        const installedOn = todayUtc(new Date());
         await setStorageItems({
             active: DEFAULTS.active,
             autoDaily: DEFAULTS.autoDaily,
@@ -138,17 +159,31 @@ export async function handleInstallOrUpdate(details: { reason: string }): Promis
             isSearching: false,
             currentSearch: 0,
         }, StorageValues.SYNC);
-        setTimeout(() => { browser.tabs.create({ url: WEBSITE_URL, active: true }); }, 1000);
+        try {
+            await setStorageItem(INSTALLED_ON_KEY, installedOn);
+        } catch (error) {
+            console.error('Could not save the install date', error);
+        }
+        await setUninstallPage(installedOn);
+        setTimeout(() => {
+            browser.tabs.create({ url: WEBSITE_URL, active: true })
+                .catch((error) => console.error('Could not open the welcome page', error));
+        }, 1000);
     } else if (details.reason === 'update') {
         setBadgeText(t('updateBadge'));
-        // Versions up to 3.2.0 set an uninstall page at install, and the browser
-        // keeps it; '' clears it so uninstalling opens nothing. Best effort: it is
-        // only tidy-up.
-        await browser.runtime.setUninstallURL('').catch(() => {});
+        const installedOn = await getStorageItem<string>(INSTALLED_ON_KEY);
+        await setUninstallPage(installedOn ?? undefined);
     }
 }
 
 export async function handleStartup(): Promise<void> {
+    // Firefox keeps the uninstall address only for the session, so set it again.
+    try {
+        const installedOn = await getStorageItem<string>(INSTALLED_ON_KEY);
+        await setUninstallPage(installedOn ?? undefined);
+    } catch (error) {
+        console.error('Could not read the install date', error);
+    }
     await oneAtATime(async () => {
         // A search run never survives a browser restart, so clear its state *before*
         // today's run is considered: alarms outlive the session and would resume

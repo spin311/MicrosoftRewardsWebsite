@@ -3,7 +3,7 @@ interface HeartIconProps {
     size: number;
 }
 
-// GitHub Sponsors' heart. Decorative: every use sits beside text that says "Sponsor".
+// GitHub Sponsors' heart. Decorative: every use sits beside text that says "Donate".
 export default function HeartIcon({ className, size }: HeartIconProps) {
     return (
         <svg className={className} viewBox="0 0 16 16" width={size} height={size} aria-hidden="true">

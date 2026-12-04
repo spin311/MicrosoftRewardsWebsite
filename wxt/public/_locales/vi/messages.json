@@ -12,10 +12,10 @@
     "message": "Mới"
   },
   "sponsorButton": {
-    "message": "Ủng hộ"
+    "message": "Quyên góp"
   },
   "sponsorButtonTooltip": {
-    "message": "Bạn thích tiện ích này? Ủng hộ từ 2 USD mỗi tháng, hoặc từ 5 USD mỗi tháng để có tên trong README."
+    "message": "Bạn thích tiện ích này? Quyên góp một lần hoặc hằng tháng. Từ 5 USD mỗi tháng, tên bạn sẽ có trong README."
   },
   "getRewardsButton": {
     "message": "Nhận thưởng"
@@ -215,13 +215,10 @@
     }
   },
   "sponsorCardBody": {
-    "message": "Miễn phí và được làm trong thời gian rảnh của tôi. Sự ủng hộ giúp tiện ích tiếp tục chạy khi Bing thay đổi."
+    "message": "Miễn phí và được làm trong thời gian rảnh của tôi. Các khoản quyên góp giúp tiện ích tiếp tục chạy khi Bing thay đổi."
   },
   "sponsorCardButton": {
-    "message": "Ủng hộ từ 2 USD"
-  },
-  "sponsorCardButtonTooltip": {
-    "message": "Trên GitHub, hằng tháng hoặc một lần"
+    "message": "Quyên góp từ 2 USD"
   },
   "footerRewardsLink": {
     "message": "Rewards"

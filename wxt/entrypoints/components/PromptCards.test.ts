@@ -89,7 +89,7 @@ describe('SponsorMilestoneCard', () => {
   it('says why sponsoring matters', () => {
     render(createElement(SponsorMilestoneCard, { completedRuns: 30, onSponsor: vi.fn(), onDismiss: vi.fn() }));
 
-    expect(card().querySelector('p')?.textContent).toBe('Free and built in my spare time. Sponsoring keeps it working when Bing changes.');
+    expect(card().querySelector('p')?.textContent).toBe('Free and built in my spare time. Donations keep it working when Bing changes.');
   });
 
   it('shows a decorative heart badge hidden from screen readers', () => {
@@ -103,7 +103,7 @@ describe('SponsorMilestoneCard', () => {
     const onSponsor = vi.fn();
     render(createElement(SponsorMilestoneCard, { completedRuns: 30, onSponsor, onDismiss: vi.fn() }));
 
-    act(() => buttonNamed('Sponsor from $2').click());
+    act(() => buttonNamed('Donate from $2').click());
 
     expect(onSponsor).toHaveBeenCalledOnce();
   });
@@ -113,7 +113,7 @@ describe('SponsorMilestoneCard', () => {
     render(createElement(SponsorMilestoneCard, { completedRuns: 30, onSponsor: vi.fn(), onDismiss }));
 
     const buttons = [...host.querySelectorAll('button')].map((b) => b.textContent?.trim());
-    expect(buttons).toEqual(['Sponsor from $2', 'Not now']);
+    expect(buttons).toEqual(['Donate from $2', 'Not now']);
 
     act(() => buttonNamed('Not now').click());
 

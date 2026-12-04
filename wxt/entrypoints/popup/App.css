@@ -1,5 +1,5 @@
 /* Popup styles. Chrome caps a popup at 600px tall, so everything here is sized
-   to keep the whole popup — header Sponsor button included — on one screen. */
+   to keep the whole popup — header Donate button included — on one screen. */
 
 :root {
     color-scheme: light;
@@ -19,7 +19,7 @@
     --color-done: #2e9e6b;
     --color-tooltip-bg: #24333a;
     --color-tooltip-text: #fff;
-    /* GitHub's own Sponsor button, so the pill reads as what it is. */
+    /* GitHub's own Sponsor button colours, kept so the pill reads as a support button. */
     --sponsor-bg: #f6f8fa;
     --sponsor-border: #d0d7de;
     --sponsor-text: #24292f;
@@ -84,7 +84,7 @@ a {
     outline-offset: 2px;
 }
 
-/* ---- Header: name on the left, Sponsor always in view on the right ---- */
+/* ---- Header: name on the left, Donate always in view on the right ---- */
 
 .top-bar {
     display: flex;
@@ -106,7 +106,7 @@ a {
     font-size: 14px;
     font-weight: 700;
     line-height: 1.2;
-    /* A longer translated name wraps rather than running under Sponsor. */
+    /* A longer translated name wraps rather than running under Donate. */
     overflow-wrap: break-word;
     color: var(--color-primary);
 }
@@ -656,7 +656,7 @@ select.control {
     color: var(--color-primary-hover);
 }
 
-/* The header Sponsor button's pink, as a soft tint, a heart badge beside the copy and a
+/* The header Donate button's pink, as a soft tint, a heart badge beside the copy and a
    pink button, so the milestone reads as a thank-you rather than another settings box. */
 .prompt-card--sponsor {
     grid-template-columns: auto minmax(0, 1fr);

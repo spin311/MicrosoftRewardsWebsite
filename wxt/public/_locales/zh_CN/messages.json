@@ -12,10 +12,10 @@
     "message": "新"
   },
   "sponsorButton": {
-    "message": "赞助"
+    "message": "捐赠"
   },
   "sponsorButtonTooltip": {
-    "message": "喜欢这个扩展吗？每月 $$2 起即可赞助，每月 $$5 起会把你的名字写进 README。"
+    "message": "喜欢这个扩展吗？可一次性或按月捐赠。每月 $$5 起会把你的名字写进 README。"
   },
   "getRewardsButton": {
     "message": "获取奖励"
@@ -215,13 +215,10 @@
     }
   },
   "sponsorCardBody": {
-    "message": "免费，由我在业余时间开发。你的赞助能让它在 Bing 变动后继续可用。"
+    "message": "免费，由我在业余时间开发。你的捐赠能让它在 Bing 变动后继续可用。"
   },
   "sponsorCardButton": {
-    "message": "$$2 起赞助"
-  },
-  "sponsorCardButtonTooltip": {
-    "message": "在 GitHub 上，按月或一次性"
+    "message": "$$2 起捐赠"
   },
   "footerRewardsLink": {
     "message": "Rewards"
