@@ -212,28 +212,81 @@ describe('handleInstallOrUpdate', () => {
     expect(await getStorageItem<boolean>('claimPoints', StorageValues.SYNC)).toBe(false);
   });
 
-  // The uninstall page is no longer checked, so uninstalling opens nothing.
-  it('sets no uninstall page on install', async () => {
-    trackCreatedTabs();
-    const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
+  describe('uninstall address and welcome tab', () => {
+    const WELCOME_URL = 'https://svitspindler.com/microsoft-automatic-rewards?welcome=1';
+    const TODAY = '2026-12-04';
+    const VERSION = '3.5.0';
+    const LANG = 'pt-BR';
 
-    await handleInstallOrUpdate({ reason: 'install' });
+    beforeEach(() => {
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date(`${TODAY}T12:00:00Z`));
+      vi.spyOn(fakeBrowser.runtime, 'getManifest').mockReturnValue({ version: VERSION } as any);
+      vi.spyOn(fakeBrowser.i18n, 'getUILanguage').mockReturnValue(LANG);
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
 
-    expect(setUninstallURL).not.toHaveBeenCalled();
+    function uninstallUrl(installed?: string): string {
+      const params = new URLSearchParams({
+        extension: 'Microsoft Automatic Rewards',
+        v: VERSION,
+        browser: 'chrome',
+        lang: LANG,
+      });
+      if (installed) params.set('installed', installed);
+      return `https://svitspindler.com/uninstall?${params.toString()}`;
+    }
+
+    it('on install sets the uninstall address, saves the install date and opens the welcome tab', async () => {
+      const urls = trackCreatedTabs();
+      const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
+
+      await handleInstallOrUpdate({ reason: 'install' });
+      await vi.advanceTimersByTimeAsync(1000);
+
+      expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith(uninstallUrl(TODAY));
+      expect(urls).toEqual([WELCOME_URL]);
+      expect(await getStorageItem<string>('installedOn', StorageValues.LOCAL)).toBe(TODAY);
+    });
+
+    it('on update without an install date sets an address without installed and opens no tab', async () => {
+      const urls = trackCreatedTabs();
+      const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
+
+      await handleInstallOrUpdate({ reason: 'update' });
+      await vi.advanceTimersByTimeAsync(2000);
+
+      expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith(uninstallUrl());
+      expect(setUninstallURL.mock.calls[0][0]).not.toContain('installed');
+      expect(urls).toEqual([]);
+    });
+
+    it('on update passes the saved install date', async () => {
+      await setStorageItems({ installedOn: '2026-12-01' }, StorageValues.LOCAL);
+      const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
+
+      await handleInstallOrUpdate({ reason: 'update' });
+
+      expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith(uninstallUrl('2026-12-01'));
+    });
+
+    it('on install still seeds defaults and opens the tab when setUninstallURL rejects', async () => {
+      const urls = trackCreatedTabs();
+      vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockRejectedValue(new Error('not supported'));
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      await expect(handleInstallOrUpdate({ reason: 'install' })).resolves.toBeUndefined();
+      await vi.advanceTimersByTimeAsync(1000);
+
+      expect(await getStorageItem<boolean>('openFirstResult', StorageValues.SYNC)).toBe(false);
+      expect(urls).toEqual([WELCOME_URL]);
+    });
   });
 
-  // The browser keeps the uninstall URL that versions up to 3.2.0 set at install,
-  // so an update has to clear it ('' = open nothing).
-  it('clears the uninstall page an older version set, on update', async () => {
-    const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
-
-    await handleInstallOrUpdate({ reason: 'update' });
-
-    expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith('');
-  });
-
-  // Clearing is tidy-up: if the browser refuses, the update must still badge "New".
-  it('still badges "New" on update when clearing the uninstall page fails', async () => {
+  // Setting it is best effort: if the browser refuses, the update must still badge "New".
+  it('still badges "New" on update when setting the uninstall page fails', async () => {
     vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockRejectedValue(new Error('not supported'));
     const setBadgeText = vi.spyOn(fakeBrowser.action, 'setBadgeText');
 
