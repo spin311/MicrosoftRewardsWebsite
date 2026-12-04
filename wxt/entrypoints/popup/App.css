@@ -18,7 +18,7 @@
     --color-warning: #8a5300;
     --color-tooltip-bg: #24333a;
     --color-tooltip-text: #fff;
-    /* GitHub's own Sponsor button colours, kept so the pill reads as a support button. */
+    /* GitHub's own Sponsor button colours, kept so the header button reads as a support button. */
     --sponsor-bg: #f6f8fa;
     --sponsor-border: #d0d7de;
     --sponsor-text: #24292f;
@@ -131,7 +131,8 @@ a {
 }
 
 .sponsor-heart {
-    fill: var(--sponsor-heart);
+    flex: 0 0 auto;
+    color: var(--sponsor-heart);
 }
 
 /* ---- Main column ---- */
@@ -284,7 +285,8 @@ select.control {
     transform: translateX(14px);
 }
 
-/* Info tip: a quiet outlined "i" whose text shows on hover or focus. */
+/* Info tip: a quiet (i) icon whose text shows on hover or focus. Round, so the
+   focus ring follows the icon. */
 .info-tip {
     display: inline-flex;
     align-items: center;
@@ -292,10 +294,9 @@ select.control {
     width: 15px;
     height: 15px;
     padding: 0;
-    font: 700 10px/1 Georgia, serif;
     color: var(--color-text-muted);
     background: none;
-    border: 1px solid currentColor;
+    border: 0;
     border-radius: 50%;
     cursor: help;
 }
@@ -305,7 +306,7 @@ select.control {
     color: var(--color-primary);
 }
 
-/* Placed against the row label, whose last 15px are the "i": just above the "i"
+/* Placed against the row label, whose last 15px are the icon: just above the icon
    and centred on it (108px is half the tooltip's 216px full width), but never
    left of the card's edge (12px before the label), where a short label would
    push it off the popup. */
@@ -426,13 +427,24 @@ select.control {
     border-color: var(--color-primary);
 }
 
+/* The same box for the Free Game Claimer logo and the drawn icons, so the
+   tiles' titles line up. */
 .promo-icon {
     flex: 0 0 auto;
     width: 22px;
     height: 22px;
-    font-size: 18px;
-    line-height: 22px;
-    text-align: center;
+}
+
+.promo-glyph {
+    display: grid;
+    place-items: center;
+    color: var(--color-text-muted);
+    transition: color 0.15s ease;
+}
+
+.promo-tile:hover .promo-glyph,
+.promo-tile[aria-expanded='true'] .promo-glyph {
+    color: var(--color-primary);
 }
 
 .promo-text {
@@ -493,7 +505,7 @@ select.control {
     align-items: flex-start;
 }
 
-/* A compact .primary-action: same fill and hover, sized like the header pill. */
+/* A compact .primary-action: same fill and hover, sized like the header Donate button. */
 .phone-app-link {
     display: inline-block;
     min-height: 24px;
@@ -600,10 +612,6 @@ select.control {
    milestone reads as a thank-you rather than another settings box. */
 .prompt-card--sponsor {
     border-color: var(--sponsor-line);
-}
-
-.prompt-card-button--sponsor svg {
-    fill: #fff;
 }
 
 .prompt-card-count {

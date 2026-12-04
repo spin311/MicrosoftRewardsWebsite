@@ -1,5 +1,5 @@
 import { t, tPlural } from '@/entrypoints/utils/i18n';
-import HeartIcon from './HeartIcon';
+import Icon from './Icon';
 import PromptCard from './PromptCard';
 
 interface SponsorMilestoneCardProps {
@@ -27,7 +27,7 @@ export default function SponsorMilestoneCard({ completedRuns, onSponsor, onDismi
             isSponsor
             action={
                 <button type="button" className="prompt-card-button prompt-card-button--sponsor" onClick={onSponsor}>
-                    <HeartIcon size={13} />
+                    <Icon name="heart" size={13} />
                     {t('sponsorCardButton')}
                 </button>
             }
