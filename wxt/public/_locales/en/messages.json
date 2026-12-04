@@ -16,12 +16,12 @@
     "description": "Badge on the extension's toolbar icon after it updates, until the popup is opened. At most 4 characters: the badge cuts off anything longer."
   },
   "sponsorButton": {
-    "message": "Sponsor",
+    "message": "Donate",
     "description": "Button in the popup header that opens the donate page on svitspindler.com. One line, about 10 characters: it shares the narrow header with the extension name."
   },
   "sponsorButtonTooltip": {
-    "message": "Enjoying the extension? Sponsor from $$2 a month, or from $$5 a month to get your name in the README.",
-    "description": "Tooltip on the header Sponsor button. $$2 and $$5 are prices in US dollars: type $$ wherever a dollar sign should appear (a single $ breaks the message), or write the amount your language's way, such as 2 USD. README is the project's page on GitHub."
+    "message": "Enjoying the extension? Donate once or monthly. From $$5 a month, your name goes in the README.",
+    "description": "Tooltip on the header Donate button. $$5 is a price in US dollars: type $$ wherever a dollar sign should appear (a single $ breaks the message), or write the amount your language's way, such as 2 USD. README is the project's page on GitHub."
   },
   "getRewardsButton": {
     "message": "Get rewards",
@@ -238,12 +238,12 @@
     }
   },
   "sponsorCardBody": {
-    "message": "Free and built in my spare time. Sponsoring keeps it working when Bing changes.",
-    "description": "Text of the card that asks for a sponsorship. 'My' is the developer."
+    "message": "Free and built in my spare time. Donations keep it working when Bing changes.",
+    "description": "Text of the card that asks for a donation. 'My' is the developer."
   },
   "sponsorCardButton": {
-    "message": "Sponsor from $$2",
-    "description": "Main button of the sponsor card; opens the donate page on svitspindler.com. $$2 is two US dollars: type $$ wherever a dollar sign should appear (a single $ breaks the message), or write the amount your language's way, such as 2 USD. One line, sharing a row with Not now."
+    "message": "Donate from $$2",
+    "description": "Main button of the donate card; opens the donate page on svitspindler.com. $$2 is two US dollars: type $$ wherever a dollar sign should appear (a single $ breaks the message), or write the amount your language's way, such as 2 USD. One line, sharing a row with Not now."
   },
   "footerRewardsLink": {
     "message": "Rewards",

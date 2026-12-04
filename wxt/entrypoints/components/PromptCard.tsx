@@ -12,7 +12,7 @@ interface PromptCardProps {
     action: ReactNode;
     // An optional quiet link after "Not now".
     link?: ReactNode;
-    // The sponsor ask gets the header Sponsor button's pink, as a thank-you rather
+    // The donate ask gets the header Donate button's pink, as a thank-you rather
     // than another settings box.
     isSponsor?: boolean;
 }

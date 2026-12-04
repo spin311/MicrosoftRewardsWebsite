@@ -122,7 +122,7 @@ function App() {
                 </section>
 
                 {/* One ask at a time: a due prompt card takes the promo tiles' place, which also keeps the
-                    popup within Chrome's 600px (see choosePopupSlots). The header Sponsor button always stays. */}
+                    popup within Chrome's 600px (see choosePopupSlots). The header Donate button always stays. */}
                 {slots.lower === 'loading' ? null : slots.lower === 'review' ? (
                     <ReviewPromptCard onRate={() => void prompt.rate()} onDismiss={prompt.dismiss} />
                 ) : slots.lower === 'sponsor' ? (
