@@ -61,7 +61,7 @@
   },
   "dailyTasksHeading": {
     "message": "Daily tasks",
-    "description": "Heading of the popup section with the daily on/off switches. Shown in capitals."
+    "description": "Heading of the popup section with the daily on/off switches."
   },
   "dailySearchesLabel": {
     "message": "Daily searches",
@@ -92,7 +92,7 @@
   },
   "searchSettingsHeading": {
     "message": "Search settings",
-    "description": "Heading of the popup section with the search settings. Shown in capitals."
+    "description": "Heading of the popup section with the search settings."
   },
   "accountLevelLabel": {
     "message": "Account level",
