@@ -16,7 +16,6 @@
     --color-switch-off: #b9c9c5;
     --color-stop: #5b5f5c;
     --color-warning: #8a5300;
-    --color-done: #2e9e6b;
     --color-tooltip-bg: #24333a;
     --color-tooltip-text: #fff;
     /* GitHub's own Sponsor button colours, kept so the pill reads as a support button. */
@@ -24,12 +23,13 @@
     --sponsor-border: #d0d7de;
     --sponsor-text: #24292f;
     --sponsor-heart: #bf3989;
-    /* The sponsor prompt card: a soft pink tint and a pink fill with white text. */
-    --sponsor-soft: #fdf2f8;
+    /* The sponsor prompt card: a pink border and a pink button with white text. */
     --sponsor-line: #f2cde1;
     --sponsor-fill: #bf3989;
     --sponsor-fill-hover: #9c2e6f;
-    --radius: 8px;
+    /* Panels, cards, tiles and popovers; buttons, fields and tooltips. */
+    --radius: 6px;
+    --radius-sm: 4px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -48,14 +48,12 @@
         --color-switch-off: #4a5b60;
         --color-stop: #8a908d;
         --color-warning: #f0b45c;
-        --color-done: #4cc28c;
         --color-tooltip-bg: #e3eef0;
         --color-tooltip-text: #121b1e;
         --sponsor-bg: #21262d;
         --sponsor-border: #3d444d;
         --sponsor-text: #e6edf3;
         --sponsor-heart: #db61a2;
-        --sponsor-soft: #36212e;
         --sponsor-line: #5a3350;
         --sponsor-fill-hover: #a8327a;
     }
@@ -123,7 +121,7 @@ a {
     text-decoration: none;
     background-color: var(--sponsor-bg);
     border: 1px solid var(--sponsor-border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -134,20 +132,6 @@ a {
 
 .sponsor-heart {
     fill: var(--sponsor-heart);
-    transform-origin: center;
-    /* One beat as the popup opens draws the eye once, then stays still. */
-    animation: heart-beat 0.9s ease-in-out 0.4s 1;
-}
-
-.sponsor-button:hover .sponsor-heart {
-    animation: heart-beat 0.9s ease-in-out 1;
-}
-
-@keyframes heart-beat {
-    0%, 100% { transform: scale(1); }
-    25% { transform: scale(1.25); }
-    50% { transform: scale(0.95); }
-    70% { transform: scale(1.15); }
 }
 
 /* ---- Main column ---- */
@@ -173,9 +157,8 @@ a {
     color: var(--color-on-primary);
     background-color: var(--color-primary);
     border: 0;
-    border-radius: var(--radius);
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    box-shadow: 0 1px 2px rgba(var(--color-primary-rgb), 0.35);
     transition: background-color 0.15s ease;
 }
 
@@ -186,7 +169,6 @@ a {
 .primary-action--stop,
 .primary-action--stop:hover {
     background-color: var(--color-stop);
-    box-shadow: none;
 }
 
 .card {
@@ -240,7 +222,7 @@ a {
     color: var(--color-text);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
 }
 
 /* Level names vary in length by language; the list grows to fit its longest. */
@@ -339,7 +321,7 @@ select.control {
     text-align: left;
     color: var(--color-tooltip-text);
     background-color: var(--color-tooltip-bg);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -377,9 +359,6 @@ select.control {
 }
 
 .progress-title {
-    display: flex;
-    align-items: center;
-    gap: 6px;
     font-size: 13px;
     font-weight: 600;
 }
@@ -394,46 +373,21 @@ select.control {
 
 .progress-count strong {
     font-size: 15px;
-    color: var(--color-primary);
-}
-
-.progress-dot {
-    flex: 0 0 auto;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: var(--color-primary);
-}
-
-.progress-dot--running {
-    animation: progress-pulse 1.4s ease-in-out infinite;
-}
-
-.progress-dot--done {
-    background-color: var(--color-done);
-}
-
-.progress-dot--idle {
-    background-color: var(--color-text-muted);
+    color: var(--color-text);
 }
 
 .progress-track {
     height: 6px;
     overflow: hidden;
-    border-radius: 999px;
+    border-radius: 3px;
     background-color: var(--color-track);
 }
 
 .progress-fill {
     height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--color-primary), #4fb3cc);
+    border-radius: 3px;
+    background-color: var(--color-primary);
     transition: width 0.4s ease-in-out;
-}
-
-@keyframes progress-pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.35; transform: scale(0.75); }
 }
 
 /* ---- Promos and footer ---- */
@@ -529,7 +483,7 @@ select.control {
     height: 90px;
     padding: 4px;
     background-color: #fff;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
 }
 
 .phone-app-text {
@@ -551,7 +505,7 @@ select.control {
     color: var(--color-on-primary);
     text-decoration: none;
     background-color: var(--color-primary);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     transition: background-color 0.15s ease;
 }
 
@@ -565,12 +519,6 @@ select.control {
    were without pushing the popup past 600px. */
 
 .prompt-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-        'title'
-        'body'
-        'actions';
     padding: 8px 12px 9px;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -578,7 +526,6 @@ select.control {
 }
 
 .prompt-card-title {
-    grid-area: title;
     margin: 0;
     font-size: 13px;
     font-weight: 600;
@@ -592,7 +539,6 @@ select.control {
 }
 
 .prompt-card-body {
-    grid-area: body;
     margin: 1px 0 0;
     font-size: 12px;
     line-height: 1.35;
@@ -601,7 +547,6 @@ select.control {
 
 /* Wraps only when the buttons and link no longer fit on one line. */
 .prompt-card-actions {
-    grid-area: actions;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -624,7 +569,7 @@ select.control {
     color: var(--color-on-primary);
     background-color: var(--color-primary);
     border: 1px solid transparent;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
     transition: background-color 0.15s ease;
 }
@@ -656,16 +601,9 @@ select.control {
     color: var(--color-primary-hover);
 }
 
-/* The header Donate button's pink, as a soft tint, a heart badge beside the copy and a
-   pink button, so the milestone reads as a thank-you rather than another settings box. */
+/* The header Donate button's pink in the border, the count and the button: the
+   milestone reads as a thank-you rather than another settings box. */
 .prompt-card--sponsor {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-        'badge title'
-        'badge body'
-        'actions actions';
-    column-gap: 10px;
-    background: linear-gradient(135deg, var(--sponsor-soft) 0%, var(--color-surface) 75%);
     border-color: var(--sponsor-line);
 }
 
@@ -673,20 +611,6 @@ select.control {
     color: var(--color-text);
 }
 
-.prompt-card-badge {
-    grid-area: badge;
-    align-self: center;
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #e0619f, var(--sponsor-fill));
-    box-shadow: 0 2px 6px rgba(191, 57, 137, 0.3);
-    animation: heart-beat 0.9s ease-in-out 0.4s 2;
-}
-
-.prompt-card-badge svg,
 .prompt-card-button--sponsor svg {
     fill: #fff;
 }
@@ -729,7 +653,6 @@ select.control {
     *,
     *::before,
     *::after {
-        animation: none !important;
         transition: none !important;
     }
 }

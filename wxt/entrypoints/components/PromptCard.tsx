@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { t } from '@/entrypoints/utils/i18n';
-import HeartIcon from './HeartIcon';
 
 interface PromptCardProps {
     // Names the region for screen readers' landmark lists.
@@ -12,8 +11,8 @@ interface PromptCardProps {
     action: ReactNode;
     // An optional quiet link after "Not now".
     link?: ReactNode;
-    // The donate ask gets the header Donate button's pink, as a thank-you rather
-    // than another settings box.
+    // The donate ask gets the header Donate button's pink (border, count and
+    // button), as a thank-you rather than another settings box.
     isSponsor?: boolean;
 }
 
@@ -22,11 +21,6 @@ interface PromptCardProps {
 export default function PromptCard({ label, title, body, onDismiss, action, link, isSponsor = false }: PromptCardProps) {
     return (
         <div className={isSponsor ? 'prompt-card prompt-card--sponsor' : 'prompt-card'} role="region" aria-label={label}>
-            {isSponsor && (
-                <span className="prompt-card-badge" aria-hidden="true">
-                    <HeartIcon size={16} />
-                </span>
-            )}
             <h2 className="prompt-card-title">{title}</h2>
             <p className="prompt-card-body">{body}</p>
             <div className="prompt-card-actions">
