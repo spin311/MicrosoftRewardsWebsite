@@ -17,9 +17,21 @@ describe('buildUninstallUrl', () => {
   });
 
   it('leaves installed out when it is unknown', () => {
-    const url = buildUninstallUrl({ extension: 'X', version: '3.5.0', browser: 'firefox', lang: 'pt-BR' });
+    const url = buildUninstallUrl({ extension: 'X', version: '3.5.0', browser: 'edge', lang: 'pt-BR' });
     expect(url).not.toContain('installed');
     expect(url).toContain('lang=pt-BR');
+  });
+
+  it('carries only extension, version and browser on Firefox, even with a language and install date', () => {
+    expect(
+      buildUninstallUrl({
+        extension: 'Microsoft Automatic Rewards',
+        version: '3.5.0',
+        browser: 'firefox',
+        lang: 'zh-CN',
+        installed: '2026-12-04',
+      })
+    ).toBe('https://svitspindler.com/uninstall?extension=Microsoft+Automatic+Rewards&v=3.5.0&browser=firefox');
   });
 });
 

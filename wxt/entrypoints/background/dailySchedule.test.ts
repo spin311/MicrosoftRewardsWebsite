@@ -30,6 +30,13 @@ async function flushPendingWork(): Promise<void> {
   await vi.advanceTimersByTimeAsync(0);
 }
 
+// Startup also sets the uninstall address, which needs these browser APIs.
+function stubLifecycleApis() {
+  vi.spyOn(fakeBrowser.runtime, 'getManifest').mockReturnValue({ version: '3.5.0' } as any);
+  vi.spyOn(fakeBrowser.i18n, 'getUILanguage').mockReturnValue('pt-BR');
+  return vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
+}
+
 async function seed(values: Record<string, unknown>): Promise<void> {
   await setStorageItems(
     { active: true, autoDaily: true, searches: 5, timeout: 60, closeTime: 5, ...values },
@@ -126,9 +133,46 @@ describe('handleStartup', () => {
   beforeEach(() => {
     fakeBrowser.reset();
     vi.restoreAllMocks();
+    stubLifecycleApis();
     vi.useFakeTimers();
   });
   afterEach(() => vi.useRealTimers());
+
+  const startupUninstallUrl = (installed?: string) =>
+    'https://svitspindler.com/uninstall?extension=Microsoft+Automatic+Rewards&v=3.5.0&browser=chrome&lang=pt-BR' +
+    (installed ? `&installed=${installed}` : '');
+
+  it('sets the uninstall address on startup without opening a tab', async () => {
+    const urls = trackCreatedTabs();
+    const setUninstallURL = stubLifecycleApis();
+
+    await handleStartup();
+
+    expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith(startupUninstallUrl());
+    expect(urls).toEqual([]);
+  });
+
+  it('passes the saved install date when it sets the address on startup', async () => {
+    trackCreatedTabs();
+    const setUninstallURL = stubLifecycleApis();
+    await setStorageItems({ installedOn: '2026-12-01' }, StorageValues.LOCAL);
+
+    await handleStartup();
+
+    expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith(startupUninstallUrl('2026-12-01'));
+  });
+
+  it('logs a refused uninstall address on startup and still arms the alarm', async () => {
+    trackCreatedTabs();
+    vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockRejectedValue(new Error('not supported'));
+    const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await seed({ active: true, autoDaily: false });
+
+    await expect(handleStartup()).resolves.toBeUndefined();
+
+    expect(logError).toHaveBeenCalled();
+    expect(await fakeBrowser.alarms.get('dailyCheck')).toBeDefined();
+  });
 
   // The automatic daily run is the path users actually hit, so the "Daily set"
   // toggle has to be honoured there too, not just on the popup's button.
@@ -365,6 +409,7 @@ describe('handleDailyCheckAlarm', () => {
   beforeEach(() => {
     fakeBrowser.reset();
     vi.restoreAllMocks();
+    stubLifecycleApis();
     vi.useFakeTimers();
   });
   afterEach(() => vi.useRealTimers());

@@ -177,6 +177,13 @@ export async function handleInstallOrUpdate(details: { reason: string }): Promis
 }
 
 export async function handleStartup(): Promise<void> {
+    // Firefox keeps the uninstall address only for the session, so set it again.
+    try {
+        const installedOn = await getStorageItem<string>(INSTALLED_ON_KEY);
+        await setUninstallPage(installedOn ?? undefined);
+    } catch (error) {
+        console.error('Could not read the install date', error);
+    }
     await oneAtATime(async () => {
         // A search run never survives a browser restart, so clear its state *before*
         // today's run is considered: alarms outlive the session and would resume

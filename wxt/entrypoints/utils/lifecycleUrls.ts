@@ -18,9 +18,13 @@ export function buildUninstallUrl(p: {
         extension: p.extension,
         v: p.version,
         browser: p.browser,
-        lang: p.lang,
     });
-    if (p.installed) params.set('installed', p.installed);
+    // Mozilla treats browser settings and usage data as technical data that needs
+    // opt-in consent, so the Firefox address carries neither language nor install date.
+    if (p.browser !== 'firefox') {
+        params.set('lang', p.lang);
+        if (p.installed) params.set('installed', p.installed);
+    }
     return `${UNINSTALL_URL}?${params.toString()}`;
 }
 

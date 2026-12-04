@@ -17,7 +17,7 @@
   },
   "sponsorButton": {
     "message": "Sponsor",
-    "description": "Button in the popup header that opens the developer's GitHub Sponsors page. One line, about 10 characters: it shares the narrow header with the extension name."
+    "description": "Button in the popup header that opens the donate page on svitspindler.com. One line, about 10 characters: it shares the narrow header with the extension name."
   },
   "sponsorButtonTooltip": {
     "message": "Enjoying the extension? Sponsor from $$2 a month, or from $$5 a month to get your name in the README.",
@@ -221,7 +221,7 @@
   },
   "sponsorCardLabel": {
     "message": "Support this extension",
-    "description": "Screen-reader name for the card that asks for a GitHub sponsorship. Not shown on screen."
+    "description": "Screen-reader name for the card that asks for support on the donate page of svitspindler.com. Not shown on screen."
   },
   "sponsorCardTitle_one": {
     "message": "$count$ search run done for you",
@@ -243,7 +243,7 @@
   },
   "sponsorCardButton": {
     "message": "Sponsor from $$2",
-    "description": "Main button of the sponsor card; opens GitHub Sponsors. $$2 is two US dollars: type $$ wherever a dollar sign should appear (a single $ breaks the message), or write the amount your language's way, such as 2 USD. One line, sharing a row with Not now."
+    "description": "Main button of the sponsor card; opens the donate page on svitspindler.com. $$2 is two US dollars: type $$ wherever a dollar sign should appear (a single $ breaks the message), or write the amount your language's way, such as 2 USD. One line, sharing a row with Not now."
   },
   "footerRewardsLink": {
     "message": "Rewards",
