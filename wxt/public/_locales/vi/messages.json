@@ -220,9 +220,6 @@
   "sponsorCardButton": {
     "message": "Ủng hộ từ 2 USD"
   },
-  "sponsorCardButtonTooltip": {
-    "message": "Trên GitHub, hằng tháng hoặc một lần"
-  },
   "footerRewardsLink": {
     "message": "Rewards"
   },

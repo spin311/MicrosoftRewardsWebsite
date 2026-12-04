@@ -220,9 +220,6 @@
   "sponsorCardButton": {
     "message": "Apoyar desde 2 USD"
   },
-  "sponsorCardButtonTooltip": {
-    "message": "En GitHub, mensual o una sola vez"
-  },
   "footerRewardsLink": {
     "message": "Rewards"
   },

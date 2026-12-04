@@ -220,9 +220,6 @@
   "sponsorCardButton": {
     "message": "Soutenir dès 2 $$ US"
   },
-  "sponsorCardButtonTooltip": {
-    "message": "Sur GitHub, mensuel ou ponctuel"
-  },
   "footerRewardsLink": {
     "message": "Rewards"
   },

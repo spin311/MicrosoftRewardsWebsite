@@ -10,7 +10,7 @@ export const REVIEW_ANSWERED_AT_KEY = 'reviewPromptAnsweredAt';
 export const SPONSOR_MILESTONE_RUNS = 30;
 export const REVIEW_TO_SPONSOR_GAP_MS = 7 * 24 * 60 * 60 * 1000;
 
-export const SPONSOR_MILESTONE_URL = 'https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-milestone';
+export const SPONSOR_MILESTONE_URL = 'https://svitspindler.com/donate?src=MicrosoftRewardsWebsite-milestone';
 
 export function parseSponsorAnswer(value: unknown): SponsorAnswer | null {
     return value === 'clicked' || value === 'dismissed' ? value : null;

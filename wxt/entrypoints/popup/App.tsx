@@ -20,9 +20,8 @@ import { getCrossPromoLink } from '@/entrypoints/utils/crossPromo';
 import { choosePopupSlots } from '@/entrypoints/utils/popupSlots';
 import { t } from '@/entrypoints/utils/i18n';
 
-// metadata_source shows up in GitHub Sponsors exports, so sponsorships that start
-// in this popup can be told apart from the README and website ones.
-const SPONSOR_URL = 'https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-popup';
+// src tells the website's donate page which place the visit came from.
+const SPONSOR_URL = 'https://svitspindler.com/donate?src=MicrosoftRewardsWebsite-popup';
 const REFERRAL_URL = 'https://rewards.bing.com/welcome?rh=yHey9rv4Kyk&ref=rafsrchae';
 
 const CROSS_PROMO_LINK = getCrossPromoLink(import.meta.env.FIREFOX);
@@ -149,7 +148,7 @@ function App() {
                     <a href="https://svitspindler.com/microsoft-automatic-rewards" target="_blank" rel="noopener noreferrer">{t('footerHelpLink')}</a>
                     <a href="https://svitspindler.com/contact" target="_blank" rel="noopener noreferrer">{t('footerContactLink')}</a>
                     <a href="https://github.com/spin311/MicrosoftRewardsWebsite" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://svitspindler.com/donate" target="_blank" rel="noopener noreferrer">{t('footerDonateLink')}</a>
+                    <a href="https://svitspindler.com/donate?src=MicrosoftRewardsWebsite-footer" target="_blank" rel="noopener noreferrer">{t('footerDonateLink')}</a>
                 </footer>
             )}
         </>

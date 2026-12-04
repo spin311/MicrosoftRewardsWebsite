@@ -245,10 +245,6 @@
     "message": "Sponsor from $$2",
     "description": "Main button of the sponsor card; opens GitHub Sponsors. $$2 is two US dollars: type $$ wherever a dollar sign should appear (a single $ breaks the message), or write the amount your language's way, such as 2 USD. One line, sharing a row with Not now."
   },
-  "sponsorCardButtonTooltip": {
-    "message": "On GitHub, monthly or one-time",
-    "description": "Tooltip on the sponsor card's button: the sponsorship happens on GitHub and can be monthly or a one-time payment."
-  },
   "footerRewardsLink": {
     "message": "Rewards",
     "description": "Footer link to the Microsoft Rewards dashboard. One word if possible: five footer links share one line."

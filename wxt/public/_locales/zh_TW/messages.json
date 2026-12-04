@@ -220,9 +220,6 @@
   "sponsorCardButton": {
     "message": "$$2 起贊助"
   },
-  "sponsorCardButtonTooltip": {
-    "message": "在 GitHub 上，按月或單次"
-  },
   "footerRewardsLink": {
     "message": "Rewards"
   },
