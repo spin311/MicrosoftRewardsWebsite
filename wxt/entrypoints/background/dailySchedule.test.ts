@@ -275,24 +275,40 @@ describe('handleInstallOrUpdate', () => {
     it('on install still seeds defaults and opens the tab when setUninstallURL rejects', async () => {
       const urls = trackCreatedTabs();
       vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockRejectedValue(new Error('not supported'));
-      vi.spyOn(console, 'error').mockImplementation(() => {});
+      const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
 
       await expect(handleInstallOrUpdate({ reason: 'install' })).resolves.toBeUndefined();
       await vi.advanceTimersByTimeAsync(1000);
 
       expect(await getStorageItem<boolean>('openFirstResult', StorageValues.SYNC)).toBe(false);
       expect(urls).toEqual([WELCOME_URL]);
+      expect(logError).toHaveBeenCalled();
+    });
+
+    it('on install keeps the uninstall address and defaults when tabs.create rejects, and logs it', async () => {
+      const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
+      vi.spyOn(fakeBrowser.tabs, 'create').mockRejectedValue(new Error('refused'));
+      const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      await expect(handleInstallOrUpdate({ reason: 'install' })).resolves.toBeUndefined();
+      await vi.advanceTimersByTimeAsync(1000);
+
+      expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith(uninstallUrl(TODAY));
+      expect(await getStorageItem<boolean>('openFirstResult', StorageValues.SYNC)).toBe(false);
+      expect(logError).toHaveBeenCalledOnce();
     });
   });
 
   // Setting it is best effort: if the browser refuses, the update must still badge "New".
   it('still badges "New" on update when setting the uninstall page fails', async () => {
     vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockRejectedValue(new Error('not supported'));
+    const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
     const setBadgeText = vi.spyOn(fakeBrowser.action, 'setBadgeText');
 
     await expect(handleInstallOrUpdate({ reason: 'update' })).resolves.toBeUndefined();
 
     expect(setBadgeText).toHaveBeenCalledWith(expect.objectContaining({ text: 'New' }));
+    expect(logError).toHaveBeenCalled();
   });
 });
 

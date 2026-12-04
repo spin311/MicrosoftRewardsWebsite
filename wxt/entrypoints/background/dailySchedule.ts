@@ -147,7 +147,6 @@ async function setUninstallPage(installed: string | undefined): Promise<void> {
 export async function handleInstallOrUpdate(details: { reason: string }): Promise<void> {
     if (details.reason === 'install') {
         const installedOn = todayUtc(new Date());
-        await setStorageItem(INSTALLED_ON_KEY, installedOn);
         await setStorageItems({
             active: DEFAULTS.active,
             autoDaily: DEFAULTS.autoDaily,
@@ -160,6 +159,11 @@ export async function handleInstallOrUpdate(details: { reason: string }): Promis
             isSearching: false,
             currentSearch: 0,
         }, StorageValues.SYNC);
+        try {
+            await setStorageItem(INSTALLED_ON_KEY, installedOn);
+        } catch (error) {
+            console.error('Could not save the install date', error);
+        }
         await setUninstallPage(installedOn);
         setTimeout(() => {
             browser.tabs.create({ url: WEBSITE_URL, active: true })
