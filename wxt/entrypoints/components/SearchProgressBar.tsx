@@ -13,16 +13,12 @@ interface SearchProgressBarProps {
 function SearchProgressBar({ completed, total, isSearching }: SearchProgressBarProps) {
     const { completed: done, total: goal, percent } = toSearchProgress(completed, total);
     const isComplete = done >= goal;
-    const state = isSearching ? 'running' : isComplete ? 'done' : 'idle';
     const label = t(isSearching ? 'progressRunning' : isComplete ? 'progressDone' : 'progressStopped');
 
     return (
         <div className="progress-card" role="status" aria-live="polite">
             <div className="progress-row">
-                <span className="progress-title">
-                    <span className={`progress-dot progress-dot--${state}`} aria-hidden="true" />
-                    {label}
-                </span>
+                <span className="progress-title">{label}</span>
                 <span className="progress-count">
                     <strong>{done}</strong>/{goal}
                 </span>

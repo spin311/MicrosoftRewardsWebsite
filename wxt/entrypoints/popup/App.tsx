@@ -14,7 +14,7 @@ import ToggleRow from '@/entrypoints/components/ToggleRow';
 import ReviewPromptCard from '@/entrypoints/components/ReviewPromptCard';
 import SponsorMilestoneCard from '@/entrypoints/components/SponsorMilestoneCard';
 import PhoneAppTile from '@/entrypoints/components/PhoneAppTile';
-import HeartIcon from '@/entrypoints/components/HeartIcon';
+import Icon from '@/entrypoints/components/Icon';
 import { usePromptCard } from '@/entrypoints/hooks/usePromptCard';
 import { getCrossPromoLink } from '@/entrypoints/utils/crossPromo';
 import { choosePopupSlots } from '@/entrypoints/utils/popupSlots';
@@ -84,7 +84,7 @@ function App() {
                     rel="noopener noreferrer"
                     title={t('sponsorButtonTooltip')}
                 >
-                    <HeartIcon className="sponsor-heart" size={14} />
+                    <Icon name="heart" className="sponsor-heart" size={14} />
                     {t('sponsorButton')}
                 </a>
             </header>
@@ -130,7 +130,7 @@ function App() {
                 ) : (
                 <nav className="promo-tiles" aria-label={t('promoTilesLabel')}>
                     <a href={REFERRAL_URL} className="promo-tile" title={t('joinRewardsTooltip')} target="_blank" rel="noopener noreferrer">
-                        <span className="promo-icon" aria-hidden="true">🎁</span>
+                        <span className="promo-icon promo-glyph"><Icon name="gift" size={20} /></span>
                         <span className="promo-text"><strong>{t('joinRewardsTile')}</strong></span>
                     </a>
                     <a href={CROSS_PROMO_LINK.href} className="promo-tile" title={CROSS_PROMO_LINK.label} target="_blank" rel="noopener noreferrer">

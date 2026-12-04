@@ -51,6 +51,12 @@ describe('PhoneAppTile', () => {
     expect(isPanelShown()).toBe(false);
   });
 
+  // Only the words name the tile; its phone icon is hidden from screen readers.
+  it('names the tile by its text alone', () => {
+    expect(tile().textContent).toBe('Phone app');
+    expect(tile().querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+  });
+
   it('opens a QR code and a Google Play link when clicked', () => {
     click(tile());
 

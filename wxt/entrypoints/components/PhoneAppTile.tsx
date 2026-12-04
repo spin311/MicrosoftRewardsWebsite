@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { t } from '@/entrypoints/utils/i18n';
+import Icon from './Icon';
 
 // The referrer shows up in Play Console's acquisition reports. The QR code
 // encodes the plain listing URL instead, so it stays sparse enough to scan off
@@ -54,7 +55,7 @@ export default function PhoneAppTile() {
                 aria-controls={panelId}
                 onClick={() => setIsOpen((wasOpen) => !wasOpen)}
             >
-                <span className="promo-icon" aria-hidden="true">📱</span>
+                <span className="promo-icon promo-glyph"><Icon name="phone" size={20} /></span>
                 <span className="promo-text"><strong>{t('phoneAppTile')}</strong></span>
             </button>
             {/* Always rendered (hidden when closed) so aria-controls points at something. */}

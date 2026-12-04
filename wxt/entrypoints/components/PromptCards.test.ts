@@ -92,11 +92,13 @@ describe('SponsorMilestoneCard', () => {
     expect(card().querySelector('p')?.textContent).toBe('Free and built in my spare time. Donations keep it working when Bing changes.');
   });
 
-  it('shows a decorative heart badge hidden from screen readers', () => {
+  it('keeps the Donate button\'s heart out of its accessible name', () => {
     render(createElement(SponsorMilestoneCard, { completedRuns: 30, onSponsor: vi.fn(), onDismiss: vi.fn() }));
 
-    const badge = card().querySelector('.prompt-card-badge')!;
-    expect(badge.getAttribute('aria-hidden')).toBe('true');
+    const hearts = card().querySelectorAll('svg');
+    expect(hearts).toHaveLength(1);
+    expect(buttonNamed('Donate from $2').contains(hearts[0])).toBe(true);
+    expect(hearts[0].getAttribute('aria-hidden')).toBe('true');
   });
 
   it('sponsors from the primary button', () => {
