@@ -1,32 +1,46 @@
 # Search automatic rewards
 
-![banner](docs/images/banner.png)
+![Search automatic rewards runs your daily searches when the browser opens, or with one click](docs/readme/banner.png)
 
-Get the most out of your Microsoft rewards account and earn points every day!
+A browser extension that completes your daily Microsoft Rewards tasks: Bing searches, the daily set and claimable points. It runs once a day when the browser starts, or on demand.
 
-Free and open source under the [MIT License](LICENSE).
-
-If you like the extension, please give it a star on GitHub! <img src="docs/images/github-star.png" alt="icon" height="32">
-
-## Download
-
-[Google Chrome Store](https://chromewebstore.google.com/detail/microsoft-automatic-rewar/ocmmbfdhomnkljmjkmafegefcgcfkefo?utm_source=MicrosoftRewardsWebsite-readme)  
-
-[Firefox Store](https://addons.mozilla.org/en-US/firefox/addon/microsoft-automatic-rewards/?utm_source=MicrosoftRewardsWebsite-readme)
-
-[Mobile app](https://github.com/spin311/MicrosoftRewardsWebsite/releases/tag/app)
-
-  If you enjoy the extension, 5-star rating would mean a lot:) <img src="docs/images/stars5.jpeg" alt="5 Stars" height="16">
+[Chrome Web Store](https://chromewebstore.google.com/detail/microsoft-automatic-rewar/ocmmbfdhomnkljmjkmafegefcgcfkefo?utm_source=MicrosoftRewardsWebsite-readme) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/microsoft-automatic-rewards/?utm_source=MicrosoftRewardsWebsite-readme) · [Android app](https://play.google.com/store/apps/details?id=com.spin311.microsoft_automatic_rewards&referrer=utm_source%3DMicrosoftRewardsWebsite-readme)
 
 ### Use at your own risk
 
 Microsoft's Rewards terms prohibit bots and automated searches. Microsoft can limit or suspend accounts and void points. This extension only opens Bing searches in your own browser, but that does not make it allowed. Use it knowing the risk.
 
-## Donate <img src="docs/images/justAGirl.png" alt="Cat" height="64">
+## Features
 
-Donations help me make tools like this for free in my spare time. Any amount helps! ❤️
+- Runs your daily searches when the browser starts, and again on a new day if the browser stays open.
+- Completes the daily set and, optionally, claims points marked "Ready to claim".
+- Sets the number of searches from your account level (Member 5, Silver 10, Gold 20), or uses a number you choose.
+- Configurable delay between searches, tab lifetime, and opening the first result.
+- Shows progress during a run, which you can stop at any time.
+- Settings sync across your browsers.
+- Available in 8 languages.
 
-Sponsor me on GitHub, or donate with PayPal or any credit card:
+The [Android app](https://play.google.com/store/apps/details?id=com.spin311.microsoft_automatic_rewards&referrer=utm_source%3DMicrosoftRewardsWebsite-readme) runs the searches on your phone, with an optional daily reminder.
+
+<p>
+  <img src="docs/readme/screenshot-1-main.png" width="49%" alt="Popup with daily tasks and search settings">
+  <img src="docs/readme/screenshot-3-settings.png" width="49%" alt="Search settings: count, delay and tab lifetime">
+</p>
+
+## Setup
+
+1. Sign in to Microsoft Rewards in the same browser.
+2. Open the popup and select your account level.
+
+Searches run the next time the browser starts. Get rewards runs them immediately.
+
+## Privacy
+
+The extension uses only the `storage` and `alarms` permissions and runs only on the Rewards dashboard and Bing search results. It has no analytics or tracking, and settings stay in your browser. On uninstall, a feedback page on svitspindler.com opens with the extension version and browser in its address (on Chrome also the browser language and install date).
+
+## Support <img src="docs/images/justAGirl.png" alt="" height="64">
+
+I maintain Search automatic rewards in my spare time. Sponsorships and donations help keep it free, and so do ratings on the [Chrome Web Store](https://chromewebstore.google.com/detail/microsoft-automatic-rewar/ocmmbfdhomnkljmjkmafegefcgcfkefo?utm_source=MicrosoftRewardsWebsite-readme) and [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/microsoft-automatic-rewards/?utm_source=MicrosoftRewardsWebsite-readme).
 
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme)
 
@@ -34,10 +48,17 @@ Sponsor me on GitHub, or donate with PayPal or any credit card:
 
 ### Sponsors
 
-<!-- Cards follow the GitHub Sponsors tiers.
-     Top row, $15 a month: picture 120px (s=240), name in <b>, cell width 200, optional message and link.
-       The open-spot card stays last in this row.
-     Second row, $5 a month: picture 64px (s=128), name in <sub>, cell width 96. Name and picture only.
+<!-- Cards follow the GitHub Sponsors tiers. Never list a private sponsorship.
+     $15 a month: a row of its own above the $5 row, added only while someone sponsors at that tier:
+       <table>
+         <tr>
+           <td align="center" valign="top" width="200">
+             <a href="https://github.com/LOGIN"><img src="https://avatars.githubusercontent.com/u/ID?v=4&s=240" width="120" height="120" alt="LOGIN"><br><b>LOGIN</b></a>
+           </td>
+         </tr>
+       </table>
+       Picture 120px (s=240), name in <b>, cell width 200, optional message and link.
+     $5 a month: picture 64px (s=128), name in <sub>, cell width 96. Name and picture only.
      Past sponsors, $50 or more once (GitHub Sponsors or PayPal): picture 96px (s=192), name in <b>, cell width 180,
        optional message and link. A PayPal donor without a GitHub name gets a card without a picture.
      Messages and links come through svitspindler.com/contact or a PayPal note. One short line in the sponsor's words,
@@ -45,15 +66,7 @@ Sponsor me on GitHub, or donate with PayPal or any credit card:
        <br><sub>Their message</sub><br><sub><a href="https://example.com">example.com</a></sub>
      Every <td> gets valign="top" so the cards in a row line up. -->
 
-These people keep my extensions free and maintained. Thank you! [Become a sponsor](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme) to join them.
-
-<table>
-  <tr>
-    <td align="center" valign="top" width="200">
-      <a href="https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme-spot"><img src=".github/assets/sponsor-spot.svg" width="120" height="120" alt="Open sponsor spot"><br><b>Your name here</b></a><br><sub>your message and link</sub>
-    </td>
-  </tr>
-</table>
+Thank you to everyone who sponsors these extensions. [Become a sponsor](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme).
 
 <table>
   <tr>
@@ -75,36 +88,15 @@ These people keep my extensions free and maintained. Thank you! [Become a sponso
 
 #### What sponsors get
 
-Hundreds of people open these repos every week, so your card gets seen.
+- $5 a month: your name and avatar in this list, in all three extension READMEs.
+- $15 a month: a large card at the top of the list, with a short message and a link.
+- $50 once, through [GitHub Sponsors](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme) or [PayPal](https://www.paypal.com/donate/?hosted_button_id=4WXEWMN3QGLGY): a card under Past sponsors, with a short message and a link.
 
-- **$5 a month:** your name and picture here and in the READMEs of my other two extensions.
-- **$15 a month:** the top spot in all three READMEs. The biggest card, your name in bold, and your own message and link under it: your project, your channel, or just a hello.
-- **$50 once**, with [GitHub Sponsors](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme) or [PayPal](https://www.paypal.com/donate/?hosted_button_id=4WXEWMN3QGLGY): a big card under Past sponsors, with your own message and link. It stays there.
-
-Send your message and link through the [contact form on my site](https://svitspindler.com/contact), or write them in the PayPal note. I read each one and add it by hand.
-
-## Features
-
-![Popup Screenshot](docs/images/help3.png)
-
-1. Open 10 random tabs in Bing and close them once they are loaded.
-2. Automatically open tabs every day when the browser is opened (turned on by default).
-3. Choose duration between tabs opening in seconds (choose 0 to open all tabs at the same time).
-4. Number of searches
-5. Time in seconds before tab gets closed (choose 0 to close when loaded)
-6. GitHub page with code and documentation
-7. Visit the Microsoft Rewards site and log in.
-8. [Donate with PayPal or any credit card](https://www.paypal.com/donate/?hosted_button_id=4WXEWMN3QGLGY).
-
-<img src="docs/images/pin.png" alt="Pin extension" height="64">
-
-Make sure to pin the extension.
+Send your message and link through the [contact form](https://svitspindler.com/contact) or in the PayPal note. I review each one before adding it.
 
 ## Project structure
 
-The browser extension is built with [WXT](https://wxt.dev/) and React. One
-codebase produces both the Chrome (MV3) and Firefox (MV2) builds — there is no
-longer a separate source tree per browser.
+The extension is built with [WXT](https://wxt.dev/) and React. One codebase produces the Chrome (MV3) and Firefox (MV2) builds.
 
 ```
 /wxt                        - Browser extension (WXT + React + TypeScript)
@@ -119,9 +111,10 @@ longer a separate source tree per browser.
     /utils                  - Search, progress, settings, helpers
     /data                   - Search term pool
     /enums, /types          - Shared TypeScript definitions
-  /public                   - Static assets copied into the build (icons)
+  /public                   - Static assets copied into the build (icons, _locales)
   wxt.config.ts             - Manifest and build configuration
 /microsoft_rewards_app      - Android app (Flutter)
+/store-assets               - Store screenshots and the tools that render them
 /assets                     - Source icon artwork (icon.svg)
 /scripts                    - Maintenance scripts (icon rasterization)
 /docs                       - Documentation and README images
@@ -137,38 +130,21 @@ npm install
 
 npm run dev              # Chrome, hot reload
 npm run dev:firefox      # Firefox, hot reload
-
-npm run compile          # TypeScript typecheck
-npm run test             # Unit tests (Vitest)
-
-npm run build            # Production build -> wxt/dist/chrome-mv3
-npm run build:firefox    # Production build -> wxt/dist/firefox-mv2
-npm run zip              # Packaged zip for store upload
-npm run zip:firefox
+npm run compile          # type check
+npm test                 # unit tests (Vitest)
+npm run build            # wxt/dist/chrome-mv3
+npm run build:firefox    # wxt/dist/firefox-mv2
+npm run zip              # store zip (zip:firefox for Firefox)
 ```
 
-Build output lives in `wxt/dist` and is **not** committed — releases are
-published to the web stores and to GitHub Releases.
+Build output in `wxt/dist` is not committed. Releases are published to the stores and to GitHub Releases. To load a build, open `chrome://extensions`, enable Developer mode and choose Load unpacked with `wxt/dist/chrome-mv3`.
 
-To load an unpacked development build: run `npm run build`, then in Chrome open
-`chrome://extensions`, enable Developer mode, and "Load unpacked" from
-`wxt/dist/chrome-mv3`.
-
-### Legacy code
-
-Versions before the WXT rewrite used hand-written `chrome/` and `firefox/`
-source trees with committed compiled output. That code has been removed from
-the default branch and preserved on the [`legacy`](https://github.com/spin311/MicrosoftRewardsWebsite/tree/legacy)
-branch. Nothing on the default branch depends on it.
+Versions before the WXT rewrite used separate `chrome/` and `firefox/` source trees. That code is kept on the [`legacy`](https://github.com/spin311/MicrosoftRewardsWebsite/tree/legacy) branch; nothing on the default branch depends on it.
 
 ## License
 
-[MIT License](LICENSE). Free and open source: you can use, change and share the code, as long as you keep the copyright notice.
-
-The MIT License applies to every version, including 3.3.0, which shipped under the PolyForm Noncommercial License 1.0.0.
+[MIT License](LICENSE). It applies to every version, including 3.3.0, which shipped under the PolyForm Noncommercial License 1.0.0.
 
 ## Contact
 
-If you have any suggestions or questions, you can contact me at [spin311pro@gmail.com](mailto:spin311pro@gmail.com).
-
-Enjoy your rewards! 😊
+[spin311pro@gmail.com](mailto:spin311pro@gmail.com) or [GitHub issues](https://github.com/spin311/MicrosoftRewardsWebsite/issues).
