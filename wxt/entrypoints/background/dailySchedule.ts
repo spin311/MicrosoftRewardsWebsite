@@ -7,6 +7,7 @@ import { DEFAULTS } from '@/entrypoints/utils/settings';
 import { setBadgeText } from '@/entrypoints/utils/browserAction';
 import { t, uiLocale } from '@/entrypoints/utils/i18n';
 import { buildUninstallUrl, detectBrowser, todayUtc } from '@/entrypoints/utils/lifecycleUrls';
+import { withSiteLanguage } from '@/entrypoints/utils/siteLanguage';
 import { openDailyRewards } from './dailyRewards';
 import { startSearches, stopSearches } from './searchRunner';
 import { clearTrackedTabs } from './tabCleanup';
@@ -166,7 +167,7 @@ export async function handleInstallOrUpdate(details: { reason: string }): Promis
         }
         await setUninstallPage(installedOn);
         setTimeout(() => {
-            browser.tabs.create({ url: WEBSITE_URL, active: true })
+            browser.tabs.create({ url: withSiteLanguage(WEBSITE_URL), active: true })
                 .catch((error) => console.error('Could not open the welcome page', error));
         }, 1000);
     } else if (details.reason === 'update') {

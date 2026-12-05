@@ -295,6 +295,22 @@ describe('handleInstallOrUpdate', () => {
       expect(await getStorageItem<string>('installedOn', StorageValues.LOCAL)).toBe(TODAY);
     });
 
+    // The tab follows the popup's catalogue; the uninstall address keeps the browser's UI language.
+    it("on install opens the welcome tab in the popup's language when it has a translation", async () => {
+      const urls = trackCreatedTabs();
+      const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
+      const getMessage = fakeBrowser.i18n.getMessage;
+      vi.spyOn(fakeBrowser.i18n, 'getMessage').mockImplementation((name: string, substitutions?: string | string[]) =>
+        name === 'localeTag' ? 'zh-CN' : getMessage(name, substitutions),
+      );
+
+      await handleInstallOrUpdate({ reason: 'install' });
+      await vi.advanceTimersByTimeAsync(1000);
+
+      expect(urls).toEqual([`${WELCOME_URL}&lang=zh-CN`]);
+      expect(setUninstallURL).toHaveBeenCalledExactlyOnceWith(uninstallUrl(TODAY));
+    });
+
     it('on update without an install date sets an address without installed and opens no tab', async () => {
       const urls = trackCreatedTabs();
       const setUninstallURL = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL').mockResolvedValue(undefined);
