@@ -49,6 +49,19 @@ I maintain Search automatic rewards in my spare time. Sponsorships and donations
 ### Sponsors
 
 <!-- Cards follow the GitHub Sponsors tiers. Never list a private sponsorship.
+     $25 a month (Sponsor, at most two): the first row, added only while someone sponsors at that tier. Their logo
+       (or avatar), one line and one direct link, read against the rules on the tier before adding:
+       <table>
+         <tr>
+           <td align="center" valign="top" width="240">
+             <sub>Sponsor</sub><br>
+             <a href="https://example.com"><img src="LOGO" height="64" alt="NAME"><br><b>NAME</b></a>
+             <br><sub>Their line</sub>
+           </td>
+         </tr>
+       </table>
+       Remove the row when the sponsorship ends. The same line goes at the end of each release's notes:
+       "Sponsored by NAME: their line."
      $15 a month: a row of its own above the $5 row, added only while someone sponsors at that tier:
        <table>
          <tr>
@@ -89,7 +102,8 @@ Thank you to everyone who sponsors these extensions. [Become a sponsor](https://
 #### What sponsors get
 
 - $5 a month: your name and avatar in this list, in all three extension READMEs.
-- $15 a month: a large card at the top of the list, with a short message and a link.
+- $15 a month: a large card with a short message and a link.
+- $25 a month, for an app, tool or company: your logo, one line and one link at the top of this section, marked "Sponsor", and the same line in the release notes. At most two at a time; I review each one first.
 - $50 once, through [GitHub Sponsors](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme) or [PayPal](https://www.paypal.com/donate/?hosted_button_id=4WXEWMN3QGLGY): a card under Past sponsors, with a short message and a link.
 
 Send your message and link through the [contact form](https://svitspindler.com/contact) or in the PayPal note. I review each one before adding it.
