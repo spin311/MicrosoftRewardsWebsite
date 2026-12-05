@@ -19,6 +19,7 @@ import { usePromptCard } from '@/entrypoints/hooks/usePromptCard';
 import { getCrossPromoLink } from '@/entrypoints/utils/crossPromo';
 import { choosePopupSlots } from '@/entrypoints/utils/popupSlots';
 import { t } from '@/entrypoints/utils/i18n';
+import { withSiteLanguage } from '@/entrypoints/utils/siteLanguage';
 
 // src tells the website's donate page which place the visit came from.
 const SPONSOR_URL = 'https://svitspindler.com/donate?src=MicrosoftRewardsWebsite-popup';
@@ -78,7 +79,7 @@ function App() {
                 <img src="/imgs/logo.png" alt="" className="top-bar-logo" />
                 <h1 className="top-bar-title">{t('extName')}</h1>
                 <a
-                    href={SPONSOR_URL}
+                    href={withSiteLanguage(SPONSOR_URL)}
                     className="sponsor-button"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -145,10 +146,10 @@ function App() {
             {slots.showFooter && (
                 <footer className="footer">
                     <a href="https://rewards.bing.com/" target="_blank" rel="noopener noreferrer">{t('footerRewardsLink')}</a>
-                    <a href="https://svitspindler.com/microsoft-automatic-rewards" target="_blank" rel="noopener noreferrer">{t('footerHelpLink')}</a>
-                    <a href="https://svitspindler.com/contact" target="_blank" rel="noopener noreferrer">{t('footerContactLink')}</a>
+                    <a href={withSiteLanguage('https://svitspindler.com/microsoft-automatic-rewards')} target="_blank" rel="noopener noreferrer">{t('footerHelpLink')}</a>
+                    <a href={withSiteLanguage('https://svitspindler.com/contact')} target="_blank" rel="noopener noreferrer">{t('footerContactLink')}</a>
                     <a href="https://github.com/spin311/MicrosoftRewardsWebsite" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://svitspindler.com/donate?src=MicrosoftRewardsWebsite-footer" target="_blank" rel="noopener noreferrer">{t('footerDonateLink')}</a>
+                    <a href={withSiteLanguage('https://svitspindler.com/donate?src=MicrosoftRewardsWebsite-footer')} target="_blank" rel="noopener noreferrer">{t('footerDonateLink')}</a>
                 </footer>
             )}
         </>

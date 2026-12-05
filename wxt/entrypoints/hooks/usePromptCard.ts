@@ -18,6 +18,7 @@ import {
     type PromptCard,
     type SponsorAnswer,
 } from '@/entrypoints/utils/sponsorPrompt';
+import { withSiteLanguage } from '@/entrypoints/utils/siteLanguage';
 
 // Reads storage once on popup open and decides which single card to show (if
 // any); nothing renders until then, so neither a card nor the promo tiles it
@@ -66,7 +67,7 @@ export function usePromptCard() {
 
     async function sponsor(): Promise<void> {
         setCard(null);
-        await saveThenOpen(() => saveSponsorAnswer('clicked'), () => browser.tabs.create({ url: SPONSOR_MILESTONE_URL }));
+        await saveThenOpen(() => saveSponsorAnswer('clicked'), () => browser.tabs.create({ url: withSiteLanguage(SPONSOR_MILESTONE_URL) }));
     }
 
     function dismiss(): void {
