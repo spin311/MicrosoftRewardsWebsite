@@ -143,13 +143,13 @@ function App() {
                 )}
             </main>
 
+            {/* No Donate here: the header's Donate button is always on screen. */}
             {slots.showFooter && (
                 <footer className="footer">
                     <a href="https://rewards.bing.com/" target="_blank" rel="noopener noreferrer">{t('footerRewardsLink')}</a>
                     <a href={withSiteLanguage('https://svitspindler.com/microsoft-automatic-rewards')} target="_blank" rel="noopener noreferrer">{t('footerHelpLink')}</a>
                     <a href={withSiteLanguage('https://svitspindler.com/contact')} target="_blank" rel="noopener noreferrer">{t('footerContactLink')}</a>
                     <a href="https://github.com/spin311/MicrosoftRewardsWebsite" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href={withSiteLanguage('https://svitspindler.com/donate?src=MicrosoftRewardsWebsite-footer')} target="_blank" rel="noopener noreferrer">{t('footerDonateLink')}</a>
                 </footer>
             )}
         </>

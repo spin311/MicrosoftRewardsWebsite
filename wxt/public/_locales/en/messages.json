@@ -247,18 +247,14 @@
   },
   "footerRewardsLink": {
     "message": "Rewards",
-    "description": "Footer link to the Microsoft Rewards dashboard. One word if possible: five footer links share one line."
+    "description": "Footer link to the Microsoft Rewards dashboard. One word if possible: four footer links share one line."
   },
   "footerHelpLink": {
     "message": "Help",
-    "description": "Footer link to the extension's help page. One word if possible: five footer links share one line."
+    "description": "Footer link to the extension's help page. One word if possible: four footer links share one line."
   },
   "footerContactLink": {
     "message": "Contact",
-    "description": "Footer link to the developer's contact page. One word if possible: five footer links share one line."
-  },
-  "footerDonateLink": {
-    "message": "Donate",
-    "description": "Footer link to the developer's donation page. One word if possible: five footer links share one line."
+    "description": "Footer link to the developer's contact page. One word if possible: four footer links share one line."
   }
 }
