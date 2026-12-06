@@ -16,8 +16,8 @@ export interface PopupSlots {
     // What goes below the settings: a prompt card, the promo tiles, or nothing
     // yet ('loading').
     lower: PromptCard | 'tiles' | 'loading';
-    // The Help/Contact/GitHub/Donate links. The sponsor card is the donate ask
-    // itself and, with the short-gap warning, would overflow 600px beside them.
+    // The Rewards/Help/Contact/GitHub links. Hidden beside the sponsor card:
+    // with the short-gap warning, both would overflow 600px.
     showFooter: boolean;
 }
 
