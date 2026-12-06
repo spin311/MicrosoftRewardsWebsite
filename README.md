@@ -60,9 +60,9 @@ I maintain Search automatic rewards in my spare time. Sponsorships and donations
            </td>
          </tr>
        </table>
-       Remove the row when the sponsorship ends. The same line goes at the end of each release's notes:
-       "Sponsored by NAME: their line."
-     $15 a month: a row of its own above the $5 row, added only while someone sponsors at that tier:
+       Remove the row when the sponsorship ends. The same line goes at the end of each release's notes and its Ko-fi
+       post: "Sponsored by NAME: their line."
+     $15 a month (Champion): a row of its own above the $5 row, added only while someone sponsors at that tier:
        <table>
          <tr>
            <td align="center" valign="top" width="200">
@@ -70,7 +70,8 @@ I maintain Search automatic rewards in my spare time. Sponsorships and donations
            </td>
          </tr>
        </table>
-       Picture 120px (s=240), name in <b>, cell width 200, optional message and link.
+       Picture 120px (s=240), name in <b>, cell width 200, optional message and link. Their name also goes in the
+       thank-you line at the end of each release's notes: "Thanks to NAME for sponsoring."
      $5 a month: picture 64px (s=128), name in <sub>, cell width 96. Name and picture only.
      Past sponsors, $50 or more once (GitHub Sponsors or PayPal): picture 96px (s=192), name in <b>, cell width 180,
        optional message and link. A PayPal donor without a GitHub name gets a card without a picture.
@@ -101,12 +102,12 @@ Thank you to everyone who sponsors these extensions. [Become a sponsor](https://
 
 #### What sponsors get
 
-- $5 a month: your name and avatar in this list, in all three extension READMEs.
-- $15 a month: a large card with a short message and a link.
-- $25 a month, for an app, tool or company: your logo, one line and one link at the top of this section, marked "Sponsor", and the same line in the release notes. At most two at a time; I review each one first.
+- $5 a month (Backer): your name and avatar in this list, in all three extension READMEs.
+- $15 a month (Champion): the biggest personal card in this section (your avatar, your name in bold, a short message and a link to you) and your name in the thank-you line of every release's notes.
+- $25 a month (Sponsor), for an app, game, tool or company: your logo, one line and one link at the top of this section, marked "Sponsor", and the same line in every release's notes and its Ko-fi post. At most two at a time. I review each one first; the tier lists what I don't accept.
 - $50 once, through [GitHub Sponsors](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme) or [PayPal](https://www.paypal.com/donate/?hosted_button_id=4WXEWMN3QGLGY): a card under Past sponsors, with a short message and a link.
 
-Send your message and link through the [contact form](https://svitspindler.com/contact) or in the PayPal note. I review each one before adding it.
+Send your message and link, or your logo for the Sponsor tier, through the [contact form](https://svitspindler.com/contact) or in the PayPal note. I review each one before adding it.
 
 ## Project structure
 
