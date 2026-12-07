@@ -21,8 +21,11 @@ export default defineContentScript({
     matches: ['https://rewards.bing.com/*'],
     main() {
         if (!oncePerPageRun('_marContentScriptInjected')) return;
-        browser.runtime.onMessage.addListener((request: DashboardRequest) => {
+        browser.runtime.onMessage.addListener((request: DashboardRequest, _sender, sendResponse) => {
             if (request.action === 'runDashboard') void runDashboard(request);
+            // The answer tells the background this tab still shows the rewards
+            // site, so it may close it; a page the user went to instead stays.
+            if (request.action === 'runDashboard' || request.action === 'isDashboard') sendResponse(true);
         });
     },
 });
@@ -46,8 +49,11 @@ async function openDailySets(): Promise<void> {
     // Click each daily-set card so the dashboard's own handler registers the
     // activity — that click is what credits the points; opening the raw href
     // does not. Each click opens the search in a new tab, which the background
-    // auto-closes.
+    // auto-closes. It closes only tabs a click was announced for, so a tab the
+    // user opens from here stays; waiting for the answer makes sure the
+    // announcement arrives before the click's tab does.
     for (const anchor of anchors) {
+        await browser.runtime.sendMessage({ action: 'dailySetClick' }).catch(() => {});
         anchor.click();
         await wait(1000 + getRndInteger(0, 1000));
     }

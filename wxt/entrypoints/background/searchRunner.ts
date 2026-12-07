@@ -19,20 +19,32 @@ const SEARCH_TAB_LOAD_ALLOWANCE_MS = 60000;
 // configured below it cannot be expressed as an alarm at all.
 const ALARM_MIN_DELAY_MS = 30000;
 
+// Bumped by every stop. A step notes the value it was scheduled or started under
+// and does nothing more once it has changed. Clearing the alarm alone does not
+// reach a short gap's pending timer or a step already opening its tab, and those
+// carried the run on after Stop (#63). Both live in this same worker, so memory
+// is enough.
+let runGeneration = 0;
+
+function hasStoppedSince(generation: number): boolean {
+    return generation !== runGeneration;
+}
+
 // Opens tab #1 immediately (currentSearch = 1), then schedules the rest.
 export async function startSearches(searchTimeout: number, searches: number, closeTimeSeconds: number): Promise<void> {
+    const generation = runGeneration;
     await openSearchTab(closeTimeSeconds * 1000);
-    await recordProgress(1);
-    if (shouldOpenMore(1, searches)) {
-        scheduleNextStep(searchTimeout);
-    } else {
-        await finishRun();
-    }
+    await afterTabOpened(1, searches, searchTimeout, generation);
 }
 
 export async function handleAlarmStep(alarm: { name: string }): Promise<void> {
     if (alarm.name !== ALARM_NAME) return;
+    await runStep(runGeneration);
+}
+
+async function runStep(generation: number): Promise<void> {
     const s = await getStorageItems(['searches', 'timeout', 'closeTime', 'currentSearch', 'active'], StorageValues.SYNC);
+    if (hasStoppedSince(generation)) return;
     const searches = toInt(s.searches, DEFAULTS.searches);
     const searchTimeout = toInt(s.timeout, DEFAULTS.timeout);
     const closeTimeMs = toInt(s.closeTime, DEFAULTS.closeTime) * 1000;
@@ -47,9 +59,15 @@ export async function handleAlarmStep(alarm: { name: string }): Promise<void> {
         return;
     }
     await openSearchTab(closeTimeMs);
-    const nowOpened = opened + 1;
-    await recordProgress(nowOpened);
-    if (shouldOpenMore(nowOpened, searches)) {
+    await afterTabOpened(opened + 1, searches, searchTimeout, generation);
+}
+
+// Checked again after each wait, since Stop can come during any of them.
+async function afterTabOpened(opened: number, searches: number, searchTimeout: number, generation: number): Promise<void> {
+    if (hasStoppedSince(generation)) return;
+    await recordProgress(opened);
+    if (hasStoppedSince(generation)) return;
+    if (shouldOpenMore(opened, searches)) {
         scheduleNextStep(searchTimeout);
     } else {
         await finishRun();
@@ -71,7 +89,8 @@ function scheduleNextStep(searchTimeout: number): void {
     const delayMs = nextDelayMs(searchTimeout);
     browser.alarms.create(ALARM_NAME, { delayInMinutes: Math.max(delayMs, ALARM_MIN_DELAY_MS) / 60000 });
     if (delayMs < ALARM_MIN_DELAY_MS) {
-        setTimeout(() => void handleAlarmStep({ name: ALARM_NAME }), delayMs);
+        const generation = runGeneration;
+        setTimeout(() => void runStep(generation), delayMs);
     }
 }
 
@@ -84,11 +103,14 @@ async function finishRun(): Promise<void> {
 }
 
 export async function stopSearches(): Promise<void> {
-    await setStorageItem('isSearching', false, StorageValues.SYNC);
-    clearBadge();
+    runGeneration += 1;
+    // Before anything that waits: an alarm firing in the meantime would start a
+    // step under the new generation, which no check here would catch.
     // Only this run's alarm: clearAll() also wiped the tab-cleanup sweep, which
     // left every tab the run had opened on screen for good.
     await browser.alarms.clear(ALARM_NAME);
+    await setStorageItem('isSearching', false, StorageValues.SYNC);
+    clearBadge();
 }
 
 // Turning "Daily searches" off has to stop a run that is already in flight —

@@ -164,6 +164,82 @@ describe('searchRunner', () => {
 
       expect(await fakeBrowser.alarms.get('closeStaleTabs')).toBeDefined();
     });
+
+    // Regression (#63): Stop cleared the alarm but not the timer a gap under 30s
+    // runs on, so the next step still fired and the run went on.
+    it('ends a run with a short gap: no tab opens after Stop', async () => {
+      vi.useFakeTimers();
+      try {
+        const create = vi.spyOn(fakeBrowser.tabs, 'create');
+        await seed({ currentSearch: 1, isSearching: true, timeout: 5 });
+        await handleAlarmStep(ALARM);
+
+        await stopSearches();
+        await vi.advanceTimersByTimeAsync(120_000);
+
+        expect(create).toHaveBeenCalledTimes(1);
+        expect(await getStorageItem<boolean>('isSearching', StorageValues.SYNC)).toBe(false);
+        expect(await fakeBrowser.alarms.get('openTabAlarm')).toBeUndefined();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    // A step that is already opening its tab when Stop comes must not record
+    // progress or schedule the next one afterwards.
+    it('ends a run when Stop comes while a step is opening its tab', async () => {
+      vi.useFakeTimers();
+      try {
+        const openTab = fakeBrowser.tabs.create.bind(fakeBrowser.tabs);
+        const create = vi.spyOn(fakeBrowser.tabs, 'create');
+        create.mockImplementationOnce(async (props) => {
+          await stopSearches();
+          return openTab(props);
+        });
+        await seed({ currentSearch: 1, isSearching: true, timeout: 5 });
+
+        await handleAlarmStep(ALARM);
+        await vi.advanceTimersByTimeAsync(120_000);
+
+        expect(create).toHaveBeenCalledTimes(1);
+        expect(await getStorageItem<boolean>('isSearching', StorageValues.SYNC)).toBe(false);
+        expect(await fakeBrowser.alarms.get('openTabAlarm')).toBeUndefined();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('opens no tab when Stop comes while a step reads its settings', async () => {
+      const create = vi.spyOn(fakeBrowser.tabs, 'create');
+      const readSettings = fakeBrowser.storage.sync.get.bind(fakeBrowser.storage.sync);
+      vi.spyOn(fakeBrowser.storage.sync, 'get').mockImplementationOnce(async (keys) => {
+        await stopSearches();
+        return readSettings(keys);
+      });
+      await seed({ currentSearch: 1, isSearching: true, timeout: 5 });
+
+      await handleAlarmStep(ALARM);
+
+      expect(create).not.toHaveBeenCalled();
+      expect(await getStorageItem<boolean>('isSearching', StorageValues.SYNC)).toBe(false);
+    });
+
+    it('lets a run started after Stop go on as usual', async () => {
+      vi.useFakeTimers();
+      try {
+        const create = vi.spyOn(fakeBrowser.tabs, 'create');
+        await seed({ currentSearch: 0, timeout: 5 });
+        await stopSearches();
+
+        await startSearches(5, 5, 5);
+        await vi.advanceTimersByTimeAsync(6_000);
+
+        expect(create).toHaveBeenCalledTimes(2);
+        expect(await getStorageItem<boolean>('isSearching', StorageValues.SYNC)).toBe(true);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
   });
 
   describe('scheduling the next step', () => {
