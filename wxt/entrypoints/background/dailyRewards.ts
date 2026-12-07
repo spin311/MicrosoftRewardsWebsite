@@ -16,6 +16,9 @@ const DAILY_LINK_HARD_CLOSE_MS = 20000;
 // pending forever when the tab is closed (by the user or by `finish`) or the
 // load event never arrives.
 const DASHBOARD_LOAD_TIMEOUT_MS = 30000;
+// The content script announces each card click before it makes it; the tab that
+// click opens is expected within this long. Clicks are 1-2s apart.
+const CLICK_TAB_WINDOW_MS = 3000;
 
 export interface DashboardJobs {
     doDailySet: boolean;
@@ -30,6 +33,11 @@ export interface DashboardJobs {
 // visible. We restore the user's previous tab when done. Each daily-set click
 // opens a search in its own tab (auto-closed shortly after it loads); if such a
 // tab grabs focus we snap it back to the dashboard so it stays rendered.
+//
+// Being in front, the dashboard also catches what the user does next: a typed
+// address, a link opened in a new tab. Those pages are the user's, so only the
+// tabs announced card clicks open are closed, and the dashboard itself only while
+// it still shows the rewards site (#63).
 export async function openDailyRewards(jobs: DashboardJobs): Promise<void> {
     const previousActiveTabId = await getActiveTabId();
 
@@ -39,8 +47,18 @@ export async function openDailyRewards(jobs: DashboardJobs): Promise<void> {
     // when the service worker is torn down before it ever fires.
     await trackTab(dashboardId, DAILY_TAB_MAX_LIFETIME_MS);
 
+    // Until when each announced click's tab is expected, oldest first.
+    let clickTabDeadlines: number[] = [];
+    // Set once the content script has answered from the dashboard. A tab that
+    // never got that far (a signed-out user's sign-in page) is still the run's.
+    let hasShownDashboard = false;
+
     function onCreated(created: { id?: number; openerTabId?: number }): void {
         if (created.openerTabId !== dashboardId || created.id == null) return;
+        const now = Date.now();
+        const pending = clickTabDeadlines.filter((deadline) => deadline >= now);
+        if (pending.length === 0) return;
+        clickTabDeadlines = pending.slice(1);
         // Keep the dashboard foregrounded so it stays rendered and keeps
         // clicking; the search tab still loads in the background and credits.
         browser.tabs.update(dashboardId, { active: true }).catch(() => {});
@@ -49,23 +67,36 @@ export async function openDailyRewards(jobs: DashboardJobs): Promise<void> {
     browser.tabs.onCreated.addListener(onCreated);
 
     let done = false;
-    function finish(): void {
+    async function finish(isOnDashboard: boolean): Promise<void> {
         if (done) return;
         done = true;
-        browser.runtime.onMessage.removeListener(doneListener);
+        browser.runtime.onMessage.removeListener(dashboardListener);
         browser.tabs.onCreated.removeListener(onCreated);
-        browser.tabs.remove(dashboardId).catch(() => {});
+        const isStillOurs = isOnDashboard || !hasShownDashboard || (await isShowingDashboard(dashboardId));
         void untrackTab(dashboardId);
+        if (!isStillOurs) return;
+        browser.tabs.remove(dashboardId).catch(() => {});
         if (previousActiveTabId != null) {
             browser.tabs.update(previousActiveTabId, { active: true }).catch(() => {});
         }
     }
 
-    function doneListener(message: { action?: string }, sender: { tab?: { id?: number } }): void {
-        if (message.action === 'dashboardDone' && sender.tab?.id === dashboardId) finish();
+    function dashboardListener(
+        message: { action?: string },
+        sender: { tab?: { id?: number } },
+        sendResponse: (response: boolean) => void
+    ): void {
+        if (sender.tab?.id !== dashboardId) return;
+        if (message.action === 'dashboardDone') {
+            void finish(true);
+        } else if (message.action === 'dailySetClick') {
+            const now = Date.now();
+            clickTabDeadlines = [...clickTabDeadlines.filter((deadline) => deadline >= now), now + CLICK_TAB_WINDOW_MS];
+            sendResponse(true);
+        }
     }
-    browser.runtime.onMessage.addListener(doneListener);
-    setTimeout(finish, DAILY_TAB_MAX_LIFETIME_MS);
+    browser.runtime.onMessage.addListener(dashboardListener);
+    setTimeout(() => void finish(false), DAILY_TAB_MAX_LIFETIME_MS);
 
     await new Promise<void>((resolve) => {
         let isSettled = false;
@@ -82,6 +113,9 @@ export async function openDailyRewards(jobs: DashboardJobs): Promise<void> {
             setTimeout(() => {
                 browser.tabs
                     .sendMessage(dashboardId, { action: 'runDashboard', ...jobs })
+                    .then((reply) => {
+                        if (reply === true) hasShownDashboard = true;
+                    })
                     .catch(() => {});
                 settle();
             }, 300);
@@ -89,6 +123,16 @@ export async function openDailyRewards(jobs: DashboardJobs): Promise<void> {
         browser.tabs.onUpdated.addListener(loadListener);
         const giveUpTimer = setTimeout(settle, DASHBOARD_LOAD_TIMEOUT_MS);
     });
+}
+
+// Our content script answers only from the rewards site, so no answer means the
+// tab now shows something else (or is gone).
+async function isShowingDashboard(tabId: number): Promise<boolean> {
+    try {
+        return (await browser.tabs.sendMessage(tabId, { action: 'isDashboard' })) === true;
+    } catch {
+        return false;
+    }
 }
 
 async function getActiveTabId(): Promise<number | undefined> {
