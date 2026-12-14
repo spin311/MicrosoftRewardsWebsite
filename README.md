@@ -61,6 +61,9 @@ Thank you to everyone who sponsors these extensions. [Become a sponsor](https://
     <td align="center" valign="top" width="96">
       <a href="https://github.com/Mryhc"><img src="https://avatars.githubusercontent.com/u/68847845?v=4&s=128" width="64" height="64" alt="Mryhc"><br><sub>Mryhc</sub></a>
     </td>
+    <td align="center" valign="top" width="96">
+      <a href="https://github.com/jpguz"><img src="https://avatars.githubusercontent.com/u/523759?v=4&s=128" width="64" height="64" alt="jpguz"><br><sub>jpguz</sub></a>
+    </td>
   </tr>
 </table>
 
