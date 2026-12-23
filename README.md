@@ -13,7 +13,7 @@ Microsoft's Rewards terms prohibit bots and automated searches. Microsoft can li
 ## Features
 
 - Runs your daily searches when the browser starts, and again on a new day if the browser stays open. Turn off "Run automatically every day" to run them only with the button.
-- Completes the daily set and, optionally, claims points marked "Ready to claim".
+- Completes the daily set and, optionally, claims points marked "Ready to claim". Quizzes in the set are opened, not answered.
 - Sets the number of searches from your account level (Member 5, Silver 10, Gold 20), or uses a number you choose.
 - Configurable delay between searches, tab lifetime, and opening the first result.
 - Shows progress during a run, which you can stop at any time.

@@ -77,7 +77,7 @@
     "message": "每日設定任務"
   },
   "dailySetInfo": {
-    "message": "開啟 Rewards 儀表板，點擊今天的每日設定任務，獲得額外點數。"
+    "message": "開啟 Rewards 儀表板，點擊今天的每日設定任務，獲得額外點數。測驗只會開啟，不會作答。"
   },
   "claimPointsLabel": {
     "message": "領取點數"

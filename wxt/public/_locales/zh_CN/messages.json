@@ -77,7 +77,7 @@
     "message": "每日任务集"
   },
   "dailySetInfo": {
-    "message": "打开 Rewards 仪表板，点击今天的每日任务集，获得额外积分。"
+    "message": "打开 Rewards 仪表板，点击今天的每日任务集，获得额外积分。测验只会打开，不会作答。"
   },
   "claimPointsLabel": {
     "message": "领取积分"

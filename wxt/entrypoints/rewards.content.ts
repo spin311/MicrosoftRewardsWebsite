@@ -1,15 +1,17 @@
 import { defineContentScript } from '#imports';
 import { browser } from 'wxt/browser';
 import { getRndInteger, wait } from '@/entrypoints/utils/helpers';
-import { matchDailyAnchors } from '@/entrypoints/utils/dailyAnchors';
+import { waitForDailyAnchors } from '@/entrypoints/utils/dailyAnchors';
 import { claimPoints } from '@/entrypoints/utils/claimFlow';
-import { waitForMatch } from '@/entrypoints/utils/waitForMatch';
 import { oncePerPageRun } from '@/entrypoints/utils/oncePerPageRun';
 
 // The daily-set grid renders async. Bounded, like every wait here: a day with no
 // set is an ordinary outcome, and an observer that is never disconnected keeps
 // firing for the life of the page.
 const DAILY_ANCHORS_TIMEOUT_MS = 20000;
+const DAILY_ANCHORS_QUIET_MS = 1500;
+// Leaves most of the tab's 90 seconds for the clicks and the claim.
+const DAILY_ANCHORS_MAX_SETTLE_MS = 9000;
 
 interface DashboardRequest {
     action?: string;
@@ -41,11 +43,11 @@ async function runDashboard({ doDailySet, doClaim }: DashboardRequest): Promise<
 }
 
 async function openDailySets(): Promise<void> {
-    const anchors = await waitForMatch(() => {
-        const found = matchDailyAnchors(document);
-        return found.length > 0 ? found : null;
-    }, DAILY_ANCHORS_TIMEOUT_MS);
-    if (!anchors) return;
+    const anchors = await waitForDailyAnchors({
+        timeoutMs: DAILY_ANCHORS_TIMEOUT_MS,
+        quietMs: DAILY_ANCHORS_QUIET_MS,
+        maxSettleMs: DAILY_ANCHORS_MAX_SETTLE_MS,
+    });
     // Click each daily-set card so the dashboard's own handler registers the
     // activity — that click is what credits the points; opening the raw href
     // does not. Each click opens the search in a new tab, which the background

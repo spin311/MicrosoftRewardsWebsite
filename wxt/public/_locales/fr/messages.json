@@ -77,7 +77,7 @@
     "message": "Objectifs quotidiens"
   },
   "dailySetInfo": {
-    "message": "Ouvre le tableau de bord Rewards et clique sur les objectifs quotidiens du jour pour des points supplémentaires."
+    "message": "Ouvre le tableau de bord Rewards et clique sur les objectifs quotidiens du jour pour des points supplémentaires. Les quiz sont ouverts, mais pas remplis."
   },
   "claimPointsLabel": {
     "message": "Réclamer les points"

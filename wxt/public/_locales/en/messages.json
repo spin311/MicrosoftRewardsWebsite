@@ -79,7 +79,7 @@
     "description": "Label of the switch that completes today's daily set on the Microsoft Rewards dashboard. Use the name Microsoft Rewards gives the daily set in your language."
   },
   "dailySetInfo": {
-    "message": "Opens the Rewards dashboard and clicks today's daily set for extra points.",
+    "message": "Opens the Rewards dashboard and clicks today's daily set for extra points. Quizzes are opened, not answered.",
     "description": "Tooltip of the info button next to Daily set (at most 200px wide)."
   },
   "claimPointsLabel": {
