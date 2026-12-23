@@ -65,7 +65,7 @@
     "message": "Tìm kiếm hằng ngày"
   },
   "dailySearchesInfo": {
-    "message": "Chạy tìm kiếm Bing mỗi ngày một lần: khi mở trình duyệt, hoặc trong vòng 6 giờ sau khi sang ngày mới nếu trình duyệt vẫn mở. Khi tắt, nút $button$ cũng bỏ qua tìm kiếm.",
+    "message": "Mở các tìm kiếm Bing, mỗi lần một thẻ. Khi tắt, nút $button$ cũng bỏ qua tìm kiếm.",
     "placeholders": {
       "button": {
         "content": "$1",
@@ -84,6 +84,24 @@
   },
   "claimPointsInfo": {
     "message": "Mở bảng điều khiển Rewards và bấm Ready to claim, để điểm đã kiếm được vào số dư của bạn. Thẻ sẽ được đưa lên trước trong giây lát."
+  },
+  "autoRunLabel": {
+    "message": "Tự động chạy mỗi ngày"
+  },
+  "autoRunInfo": {
+    "message": "Chạy các nhiệm vụ ở trên mỗi ngày một lần: khi mở trình duyệt, hoặc trong vòng 6 giờ sau khi sang ngày mới nếu trình duyệt vẫn mở. Khi tắt, chúng chỉ chạy khi bạn nhấn $button$.",
+    "placeholders": {
+      "button": {
+        "content": "$1",
+        "example": "Get rewards"
+      }
+    }
+  },
+  "signInHint": {
+    "message": "Hãy đăng nhập Microsoft trong trình duyệt này trước, nếu không tìm kiếm sẽ không được điểm."
+  },
+  "noTasksHint": {
+    "message": "Hãy bật một nhiệm vụ bên dưới trước."
   },
   "searchSettingsHeading": {
     "message": "Cài đặt tìm kiếm"

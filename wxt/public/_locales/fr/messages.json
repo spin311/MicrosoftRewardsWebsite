@@ -65,7 +65,7 @@
     "message": "Recherches quotidiennes"
   },
   "dailySearchesInfo": {
-    "message": "Lance vos recherches Bing une fois par jour : à l’ouverture du navigateur, ou dans les 6 h d’un nouveau jour s’il reste ouvert. Désactivé, « $button$ » ignore aussi les recherches.",
+    "message": "Ouvre vos recherches Bing, un onglet à la fois. Désactivé, « $button$ » ignore aussi les recherches.",
     "placeholders": {
       "button": {
         "content": "$1",
@@ -84,6 +84,24 @@
   },
   "claimPointsInfo": {
     "message": "Ouvre le tableau de bord Rewards et appuie sur Prêt à réclamer, pour que les points gagnés arrivent sur votre solde. L’onglet passe brièvement au premier plan."
+  },
+  "autoRunLabel": {
+    "message": "Lancer chaque jour"
+  },
+  "autoRunInfo": {
+    "message": "Lance les tâches ci-dessus une fois par jour : à l’ouverture du navigateur, ou dans les 6 h d’un nouveau jour s’il reste ouvert. Désactivé, elles ne se lancent qu’avec « $button$ ».",
+    "placeholders": {
+      "button": {
+        "content": "$1",
+        "example": "Get rewards"
+      }
+    }
+  },
+  "signInHint": {
+    "message": "Connectez-vous d’abord à Microsoft dans ce navigateur, sinon les recherches ne rapportent rien."
+  },
+  "noTasksHint": {
+    "message": "Activez d’abord une tâche ci-dessous."
   },
   "searchSettingsHeading": {
     "message": "Paramètres de recherche"

@@ -65,7 +65,7 @@
     "message": "每日搜索"
   },
   "dailySearchesInfo": {
-    "message": "每天运行一次 Bing 搜索：在浏览器打开时，或浏览器一直开着时在新一天开始后 6 小时内。关闭时，“$button$”也会跳过搜索。",
+    "message": "打开 Bing 搜索，每次一个标签页。关闭时，“$button$”也会跳过搜索。",
     "placeholders": {
       "button": {
         "content": "$1",
@@ -84,6 +84,24 @@
   },
   "claimPointsInfo": {
     "message": "打开 Rewards 仪表板并点击“准备领取”，让已获得的积分计入余额。该标签页会短暂切到前台。"
+  },
+  "autoRunLabel": {
+    "message": "每天自动运行"
+  },
+  "autoRunInfo": {
+    "message": "每天运行一次上面的任务：在浏览器打开时，或浏览器一直开着时在新一天开始后 6 小时内。关闭时，只有点击“$button$”才会运行。",
+    "placeholders": {
+      "button": {
+        "content": "$1",
+        "example": "Get rewards"
+      }
+    }
+  },
+  "signInHint": {
+    "message": "请先在此浏览器中登录 Microsoft，否则搜索不会获得积分。"
+  },
+  "noTasksHint": {
+    "message": "请先在下方开启一项任务。"
   },
   "searchSettingsHeading": {
     "message": "搜索设置"

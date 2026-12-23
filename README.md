@@ -12,7 +12,7 @@ Microsoft's Rewards terms prohibit bots and automated searches. Microsoft can li
 
 ## Features
 
-- Runs your daily searches when the browser starts, and again on a new day if the browser stays open.
+- Runs your daily searches when the browser starts, and again on a new day if the browser stays open. Turn off "Run automatically every day" to run them only with the button.
 - Completes the daily set and, optionally, claims points marked "Ready to claim".
 - Sets the number of searches from your account level (Member 5, Silver 10, Gold 20), or uses a number you choose.
 - Configurable delay between searches, tab lifetime, and opening the first result.
@@ -32,7 +32,7 @@ The [Android app](https://play.google.com/store/apps/details?id=com.spin311.micr
 1. Sign in to Microsoft Rewards in the same browser.
 2. Open the popup and select your account level.
 
-Searches run the next time the browser starts. Get rewards runs them immediately.
+Searches run the next time the browser starts, unless "Run automatically every day" is off. Get rewards runs them immediately.
 
 ## Privacy
 

@@ -65,7 +65,7 @@
     "message": "Búsquedas diarias"
   },
   "dailySearchesInfo": {
-    "message": "Hace tus búsquedas en Bing una vez al día: al abrir el navegador o, si sigue abierto, en las 6 h siguientes al cambio de día. Desactivado, $button$ tampoco las hace.",
+    "message": "Abre tus búsquedas en Bing, una pestaña cada vez. Desactivado, $button$ tampoco las hace.",
     "placeholders": {
       "button": {
         "content": "$1",
@@ -84,6 +84,24 @@
   },
   "claimPointsInfo": {
     "message": "Abre el panel de Rewards y pulsa Listo para reclamar, para que los puntos ganados lleguen a tu saldo. La pestaña pasa al frente un momento."
+  },
+  "autoRunLabel": {
+    "message": "Ejecutar cada día"
+  },
+  "autoRunInfo": {
+    "message": "Hace las tareas de arriba una vez al día: al abrir el navegador o, si sigue abierto, en las 6 h siguientes al cambio de día. Desactivado, solo se hacen al pulsar $button$.",
+    "placeholders": {
+      "button": {
+        "content": "$1",
+        "example": "Get rewards"
+      }
+    }
+  },
+  "signInHint": {
+    "message": "Primero inicia sesión en Microsoft en este navegador; si no, las búsquedas no dan puntos."
+  },
+  "noTasksHint": {
+    "message": "Primero activa una tarea abajo."
   },
   "searchSettingsHeading": {
     "message": "Ajustes de búsqueda"

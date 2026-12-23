@@ -82,27 +82,39 @@ export function checkLastOpened(): Promise<void> {
 }
 
 async function runIfNewDay(): Promise<void> {
-    const today = new Date().toLocaleDateString();
-    const s = await getStorageItems(['lastOpened'], StorageValues.SYNC);
-    if (s.lastOpened !== today) {
-        await runRewards();
-        await setStorageItem('lastOpened', today, StorageValues.SYNC);
-    }
+    const now = new Date();
+    const s = await getStorageItems(['lastOpened', 'autoRun'], StorageValues.SYNC);
+    if (!(s.autoRun ?? DEFAULTS.autoRun) || isSameLocalDay(s.lastOpened, now)) return;
+    await runRewards();
+    await setStorageItem('lastOpened', localDay(now), StorageValues.SYNC);
+}
+
+// Synced between computers, so it must not depend on the browser's language: two
+// computers writing "12/24/2026" and "24. 12. 2026" kept starting each other's run.
+function localDay(date: Date): string {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+// Versions before 3.6.0 saved the language-dependent form.
+function isSameLocalDay(saved: unknown, now: Date): boolean {
+    return saved === localDay(now) || saved === now.toLocaleDateString();
 }
 
 export function isDailyCheckAlarm(name: string): boolean {
     return name === DAILY_CHECK_ALARM;
 }
 
-// Armed only while at least one daily feature is on, so a fully disabled
+// Armed only while the daily run and at least one task are on, so a fully disabled
 // extension is not woken every few hours for nothing — the same discipline
 // tabCleanup uses for its sweep alarm.
 export async function scheduleDailyCheckAlarm(): Promise<void> {
-    const s = await getStorageItems(['active', 'autoDaily', 'claimPoints'], StorageValues.SYNC);
-    const isEnabled =
+    const s = await getStorageItems(['autoRun', 'active', 'autoDaily', 'claimPoints'], StorageValues.SYNC);
+    const hasTaskOn =
         (s.active ?? DEFAULTS.active) ||
         (s.autoDaily ?? DEFAULTS.autoDaily) ||
         (s.claimPoints ?? DEFAULTS.claimPoints);
+    const isEnabled = (s.autoRun ?? DEFAULTS.autoRun) && hasTaskOn;
     if (isEnabled) {
         // This runs on every worker start, and re-creating an alarm restarts its
         // countdown, so one that is already armed keeps its schedule.
@@ -123,6 +135,7 @@ export async function handleDailyCheckAlarm(alarm: { name: string }): Promise<vo
 // turning a daily feature on/off takes effect immediately rather than waiting
 // for the next restart — including a toggle synced in from another device.
 export function watchDailyFeatureToggles(): void {
+    storage.watch<boolean>('sync:autoRun', () => void scheduleDailyCheckAlarm());
     storage.watch<boolean>('sync:active', () => void scheduleDailyCheckAlarm());
     storage.watch<boolean>('sync:autoDaily', () => void scheduleDailyCheckAlarm());
     storage.watch<boolean>('sync:claimPoints', () => void scheduleDailyCheckAlarm());
@@ -145,21 +158,19 @@ async function setUninstallPage(installed: string | undefined): Promise<void> {
     }
 }
 
+// Settings sync, so an install on a second computer can find the user's own
+// choices already there. Those stay.
+async function seedMissingSettings(): Promise<void> {
+    const defaults: Record<string, unknown> = { ...DEFAULTS, isSearching: false, currentSearch: 0 };
+    const stored = await getStorageItems(Object.keys(defaults), StorageValues.SYNC);
+    const missing = Object.entries(defaults).filter(([key]) => stored[key] == null);
+    if (missing.length > 0) await setStorageItems(Object.fromEntries(missing), StorageValues.SYNC);
+}
+
 export async function handleInstallOrUpdate(details: { reason: string }): Promise<void> {
     if (details.reason === 'install') {
         const installedOn = todayUtc(new Date());
-        await setStorageItems({
-            active: DEFAULTS.active,
-            autoDaily: DEFAULTS.autoDaily,
-            accountLevel: DEFAULTS.accountLevel,
-            timeout: DEFAULTS.timeout,
-            searches: DEFAULTS.searches,
-            closeTime: DEFAULTS.closeTime,
-            openFirstResult: DEFAULTS.openFirstResult,
-            claimPoints: DEFAULTS.claimPoints,
-            isSearching: false,
-            currentSearch: 0,
-        }, StorageValues.SYNC);
+        await seedMissingSettings();
         try {
             await setStorageItem(INSTALLED_ON_KEY, installedOn);
         } catch (error) {
