@@ -55,6 +55,16 @@ Thank you to everyone who sponsors these extensions. [Become a sponsor](https://
 
 <table>
   <tr>
+    <td align="center" valign="top" width="240">
+      <sub>Sponsor</sub><br>
+      <a href="https://store.steampowered.com/app/3422100/Neon_Hyperdrive/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=sponsor&amp;utm_content=spin311"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/neon-hyperdrive-dark.png"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/neon-hyperdrive.png" height="64" alt="Neon Hyperdrive"></picture><br><b>Neon Hyperdrive</b></a>
+      <br><sub>An action game where every level is a playable music video. Wishlist it on Steam.</sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
     <td align="center" valign="top" width="96">
       <a href="https://github.com/ThudMackie"><img src="https://avatars.githubusercontent.com/u/354200217?v=4&s=128" width="64" height="64" alt="ThudMackie"><br><sub>ThudMackie</sub></a>
     </td>
