@@ -65,7 +65,7 @@
     "message": "每日搜尋"
   },
   "dailySearchesInfo": {
-    "message": "每天執行一次 Bing 搜尋：在瀏覽器開啟時，或瀏覽器一直開著時在新的一天開始後 6 小時內。關閉時，「$button$」也會略過搜尋。",
+    "message": "開啟 Bing 搜尋，每次一個分頁。關閉時，「$button$」也會略過搜尋。",
     "placeholders": {
       "button": {
         "content": "$1",
@@ -77,13 +77,31 @@
     "message": "每日設定任務"
   },
   "dailySetInfo": {
-    "message": "開啟 Rewards 儀表板，點擊今天的每日設定任務，獲得額外點數。"
+    "message": "開啟 Rewards 儀表板，點擊今天的每日設定任務，獲得額外點數。測驗只會開啟，不會作答。"
   },
   "claimPointsLabel": {
     "message": "領取點數"
   },
   "claimPointsInfo": {
     "message": "開啟 Rewards 儀表板並點擊「準備領取」，讓已獲得的點數計入餘額。該分頁會短暫切到前景。"
+  },
+  "autoRunLabel": {
+    "message": "每天自動執行"
+  },
+  "autoRunInfo": {
+    "message": "每天執行一次上面的任務：在瀏覽器開啟時，或瀏覽器一直開著時在新的一天開始後 6 小時內。關閉時，只有按下「$button$」才會執行。",
+    "placeholders": {
+      "button": {
+        "content": "$1",
+        "example": "Get rewards"
+      }
+    }
+  },
+  "signInHint": {
+    "message": "請先在此瀏覽器登入 Microsoft，否則搜尋不會獲得點數。"
+  },
+  "noTasksHint": {
+    "message": "請先在下方開啟一項任務。"
   },
   "searchSettingsHeading": {
     "message": "搜尋設定"

@@ -2,6 +2,8 @@
 // background reads (fallbacks), and the popup's useStorage defaults.
 export const DEFAULTS = {
     active: true,
+    // Off: the tasks run only from the popup's button.
+    autoRun: true,
     autoDaily: true,
     accountLevel: 'member',
     timeout: 60,

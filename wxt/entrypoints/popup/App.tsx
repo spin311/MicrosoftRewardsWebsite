@@ -17,6 +17,7 @@ import PhoneAppTile from '@/entrypoints/components/PhoneAppTile';
 import Icon from '@/entrypoints/components/Icon';
 import { usePromptCard } from '@/entrypoints/hooks/usePromptCard';
 import { getCrossPromoLink } from '@/entrypoints/utils/crossPromo';
+import { chooseRunHint } from '@/entrypoints/utils/runHint';
 import { choosePopupSlots } from '@/entrypoints/utils/popupSlots';
 import { t } from '@/entrypoints/utils/i18n';
 import { withSiteLanguage } from '@/entrypoints/utils/siteLanguage';
@@ -29,6 +30,7 @@ const CROSS_PROMO_LINK = getCrossPromoLink(import.meta.env.FIREFOX);
 
 function App() {
     const [active, setActive] = useStorage<boolean>('active', DEFAULTS.active, StorageValues.SYNC);
+    const [autoRun, setAutoRun] = useStorage<boolean>('autoRun', DEFAULTS.autoRun, StorageValues.SYNC);
     const [autoDaily, setAutoDaily] = useStorage<boolean>('autoDaily', DEFAULTS.autoDaily, StorageValues.SYNC);
     const [searches, setSearches] = useStorage<number>('searches', DEFAULTS.searches, StorageValues.SYNC);
     const [timeout, setTimeoutValue] = useStorage<number>('timeout', DEFAULTS.timeout, StorageValues.SYNC);
@@ -61,6 +63,15 @@ function App() {
         dueCard: prompt.card,
     });
 
+    const hasTaskOn = active || autoDaily || claimPoints;
+    const hint = chooseRunHint({
+        isLoaded: isLoaded && prompt.isLoaded,
+        isSearching,
+        hasTaskOn,
+        hasSearchesOn: active,
+        completedRuns: prompt.completedRuns,
+    });
+
     // Gaps this short are honoured. Testing found them credited, but a steady
     // burst of searches reads as automated, so the field warns rather than
     // silently overriding the choice.
@@ -91,7 +102,10 @@ function App() {
             </header>
 
             <main className="content">
-                <ManualClaimButton isSearching={isSearching} />
+                <ManualClaimButton isSearching={isSearching} isDisabled={!hasTaskOn} />
+                {hint && (
+                    <p className="run-hint" role="status">{hint === 'noTasks' ? t('noTasksHint') : t('signInHint')}</p>
+                )}
                 {slots.showRunPanel && (
                     <SearchProgressBar completed={completed} total={total} isSearching={isSearching} />
                 )}
@@ -104,6 +118,8 @@ function App() {
                                info={t('dailySetInfo')} />
                     <ToggleRow id="claimPoints" label={t('claimPointsLabel')} checked={claimPoints} onChange={setClaimPoints}
                                info={t('claimPointsInfo')} />
+                    <ToggleRow id="autoRun" label={t('autoRunLabel')} checked={autoRun} onChange={setAutoRun}
+                               info={t('autoRunInfo', t('getRewardsButton'))} />
                 </section>
 
                 <section className="card" aria-labelledby="settings-title">

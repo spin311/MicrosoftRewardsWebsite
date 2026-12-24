@@ -4,6 +4,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing';
 import {
+  checkLastOpened,
   handleDailyCheckAlarm,
   handleInstallOrUpdate,
   handleStartup,
@@ -450,7 +451,7 @@ describe('handleDailyCheckAlarm', () => {
     await flushPendingWork();
 
     expect(urls).toContain(DASHBOARD_URL);
-    expect(await getStorageItem<string>('lastOpened', StorageValues.SYNC)).toBe(new Date().toLocaleDateString());
+    expect(await getStorageItem<string>('lastOpened', StorageValues.SYNC)).toBe(new Date().toLocaleDateString('sv-SE'));
   });
 
   // On a morning start Chrome can deliver onStartup and the daily-check alarm
@@ -524,5 +525,119 @@ describe('handleDailyCheckAlarm', () => {
     await flushPendingWork();
 
     expect(urls).toEqual([]);
+  });
+});
+
+describe('"Run automatically" off', () => {
+  beforeEach(() => {
+    fakeBrowser.reset();
+    vi.restoreAllMocks();
+    stubLifecycleApis();
+    vi.useFakeTimers();
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('starts nothing when the browser opens and arms no daily check', async () => {
+    const urls = trackCreatedTabs();
+    await seed({ autoRun: false });
+
+    await handleStartup();
+    await flushPendingWork();
+
+    expect(urls).toEqual([]);
+    expect(await fakeBrowser.alarms.get('dailyCheck')).toBeUndefined();
+  });
+
+  it('starts nothing on a daily-check alarm armed before it was turned off', async () => {
+    const urls = trackCreatedTabs();
+    await seed({ autoRun: false });
+
+    await handleDailyCheckAlarm({ name: 'dailyCheck' });
+    await flushPendingWork();
+
+    expect(urls).toEqual([]);
+  });
+
+  it('still runs the tasks from the button', async () => {
+    const urls = trackCreatedTabs();
+    await seed({ autoRun: false });
+
+    await runRewards();
+    await flushPendingWork();
+
+    expect(urls).toContain(DASHBOARD_URL);
+    expect(urls.some((url) => url.startsWith('https://www.bing.com/search?q='))).toBe(true);
+  });
+
+  it('counts as on for installs from before the setting existed', async () => {
+    const urls = trackCreatedTabs();
+    await seed({ autoDaily: false });
+
+    await handleStartup();
+    await flushPendingWork();
+
+    expect(urls).toHaveLength(1);
+    expect(await fakeBrowser.alarms.get('dailyCheck')).toBeDefined();
+  });
+});
+
+describe('once-a-day check', () => {
+  const NOON = new Date(2026, 11, 24, 12);
+
+  beforeEach(() => {
+    fakeBrowser.reset();
+    vi.restoreAllMocks();
+    vi.useFakeTimers();
+    vi.setSystemTime(NOON);
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('saves the day in a form that is the same in every language', async () => {
+    trackCreatedTabs();
+    await seed({ autoDaily: false });
+
+    await checkLastOpened();
+
+    expect(await getStorageItem('lastOpened', StorageValues.SYNC)).toBe('2026-12-24');
+  });
+
+  it("does not run again for another computer's run today", async () => {
+    const urls = trackCreatedTabs();
+    await seed({ lastOpened: '2026-12-24' });
+
+    await checkLastOpened();
+
+    expect(urls).toEqual([]);
+  });
+
+  it('does not run again on the day of the update that changed the form', async () => {
+    const urls = trackCreatedTabs();
+    await seed({ lastOpened: NOON.toLocaleDateString() });
+
+    await checkLastOpened();
+
+    expect(urls).toEqual([]);
+  });
+});
+
+describe('install with settings already synced from another computer', () => {
+  beforeEach(() => {
+    fakeBrowser.reset();
+    vi.restoreAllMocks();
+    stubLifecycleApis();
+    vi.useFakeTimers();
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('keeps them and fills in only what is missing', async () => {
+    trackCreatedTabs();
+    await setStorageItems({ active: false, searches: 20 }, StorageValues.SYNC);
+
+    await handleInstallOrUpdate({ reason: 'install' });
+
+    expect(await getStorageItem('active', StorageValues.SYNC)).toBe(false);
+    expect(await getStorageItem('searches', StorageValues.SYNC)).toBe(20);
+    expect(await getStorageItem('timeout', StorageValues.SYNC)).toBe(60);
+    expect(await getStorageItem('autoRun', StorageValues.SYNC)).toBe(true);
   });
 });

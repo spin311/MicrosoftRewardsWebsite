@@ -68,7 +68,7 @@
     "description": "Label of the switch that runs the Bing searches automatically once a day. Shares a row with an info button and the switch."
   },
   "dailySearchesInfo": {
-    "message": "Runs your Bing searches once a day: when the browser opens, or within 6 hours of a new day if it stays open. While off, $button$ skips the searches too.",
+    "message": "Opens your Bing searches, one tab at a time. While off, $button$ skips the searches too.",
     "description": "Tooltip of the info button next to Daily searches (at most 200px wide, so keep it as short as the English). The placeholder is the main button's label, as translated in getRewardsButton.",
     "placeholders": {
       "button": { "content": "$1", "example": "Get rewards" }
@@ -79,7 +79,7 @@
     "description": "Label of the switch that completes today's daily set on the Microsoft Rewards dashboard. Use the name Microsoft Rewards gives the daily set in your language."
   },
   "dailySetInfo": {
-    "message": "Opens the Rewards dashboard and clicks today's daily set for extra points.",
+    "message": "Opens the Rewards dashboard and clicks today's daily set for extra points. Quizzes are opened, not answered.",
     "description": "Tooltip of the info button next to Daily set (at most 200px wide)."
   },
   "claimPointsLabel": {
@@ -89,6 +89,25 @@
   "claimPointsInfo": {
     "message": "Opens the Rewards dashboard and presses Ready to claim, so earned points land in your balance. The tab briefly takes focus.",
     "description": "Tooltip of the info button next to Claim points (at most 200px wide). Ready to claim is a button on the Microsoft Rewards dashboard: use the label Microsoft shows in your language."
+  },
+  "autoRunLabel": {
+    "message": "Run automatically every day",
+    "description": "Switch in the popup's Daily tasks card, below the tasks. Off: the tasks run only from the main button. One line, about 28 characters."
+  },
+  "autoRunInfo": {
+    "message": "Runs the tasks above once a day: when the browser opens, or within 6 hours of a new day if it stays open. While off, they run only when you press $button$.",
+    "description": "Tooltip on the Run automatically switch. $button$ is the main button's text.",
+    "placeholders": {
+      "button": { "content": "$1", "example": "Get rewards" }
+    }
+  },
+  "signInHint": {
+    "message": "Sign in to Microsoft in this browser first, or searches earn no points.",
+    "description": "Line under the main button until the first run has finished."
+  },
+  "noTasksHint": {
+    "message": "Turn on a task below first.",
+    "description": "Line under the main button, which is disabled, while every task is off."
   },
   "searchSettingsHeading": {
     "message": "Search settings",

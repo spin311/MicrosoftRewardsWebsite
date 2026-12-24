@@ -167,6 +167,19 @@ a {
     background-color: var(--color-primary-hover);
 }
 
+.primary-action:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.run-hint {
+    margin: -2px 0 0;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
 .primary-action--stop,
 .primary-action--stop:hover {
     background-color: var(--color-stop);
@@ -196,7 +209,7 @@ a {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    min-height: 32px;
+    min-height: 29px;
 }
 
 .row + .row {
@@ -219,7 +232,7 @@ a {
 .control {
     width: 88px;
     flex: 0 0 auto;
-    padding: 4px 6px;
+    padding: 2px 6px;
     font: inherit;
     color: var(--color-text);
     background-color: var(--color-surface);
