@@ -150,7 +150,7 @@ Versions before the WXT rewrite used separate `chrome/` and `firefox/` source tr
 
 ## License
 
-[MIT License](LICENSE). It applies to every version, including 3.3.0, which shipped under the PolyForm Noncommercial License 1.0.0.
+Copyright (c) 2023-2026 Svit Spindler. [GPL-3.0](LICENSE). The extension up to version 3.6.0 and the Android app up to version 1.2.0 stay under the MIT License.
 
 ## Contact
 
