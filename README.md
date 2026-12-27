@@ -42,72 +42,57 @@ The extension uses only the `storage` and `alarms` permissions and runs only on 
 
 I maintain Search automatic rewards in my spare time. Sponsorships and donations help keep it free, and so do ratings on the [Chrome Web Store](https://chromewebstore.google.com/detail/microsoft-automatic-rewar/ocmmbfdhomnkljmjkmafegefcgcfkefo?utm_source=MicrosoftRewardsWebsite-readme) and [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/microsoft-automatic-rewards/?utm_source=MicrosoftRewardsWebsite-readme).
 
-[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme)
-
-[![Donate with PayPal button](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/donate/?hosted_button_id=4WXEWMN3QGLGY)
-
-### Sponsors
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme) [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-0070ba?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=4WXEWMN3QGLGY)
 
 <!-- sponsors:start: written daily from GitHub Sponsors and the marketing workspace's sponsor-extras.json.
      Edits between the markers are overwritten. -->
 
-Thank you to everyone who sponsors these extensions. [Become a sponsor](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme).
+<h4 align="center">Sponsors</h4>
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="240">
-      <sub>Sponsor</sub><br>
-      <a href="https://store.steampowered.com/app/3422100/Neon_Hyperdrive/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=sponsor&amp;utm_content=spin311"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/neon-hyperdrive-dark.png"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/neon-hyperdrive.png" height="64" alt="Neon Hyperdrive"></picture><br><b>Neon Hyperdrive</b></a>
-      <br><sub>An action game where every level is a playable music video. Wishlist it on Steam.</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://store.steampowered.com/app/3422100/Neon_Hyperdrive/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=sponsor&amp;utm_content=spin311"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/neon-hyperdrive-dark.png"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/neon-hyperdrive.png" height="80" alt="Neon Hyperdrive"></picture></a><br>
+  <b>Neon Hyperdrive</b> · a game on Steam<br>
+  An action game where every level is a playable music video.<br>
+  <a href="https://store.steampowered.com/app/3422100/Neon_Hyperdrive/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=sponsor&amp;utm_content=spin311"><img src="https://img.shields.io/badge/Wishlist%20on%20Steam-1b2838?style=for-the-badge&amp;logo=steam&amp;logoColor=white" alt="Wishlist on Steam"></a>
+</p>
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="200">
-      <a href="https://github.com/Angelwolf97"><img src="https://avatars.githubusercontent.com/u/30162017?v=4&s=240" width="120" height="120" alt="Angelwolf97"><br><b>Angelwolf97</b></a>
-    </td>
-  </tr>
-</table>
+<h4 align="center">Champions</h4>
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="96">
-      <a href="https://github.com/ThudMackie"><img src="https://avatars.githubusercontent.com/u/354200217?v=4&s=128" width="64" height="64" alt="ThudMackie"><br><sub>ThudMackie</sub></a>
-    </td>
-    <td align="center" valign="top" width="96">
-      <a href="https://github.com/Mryhc"><img src="https://avatars.githubusercontent.com/u/68847845?v=4&s=128" width="64" height="64" alt="Mryhc"><br><sub>Mryhc</sub></a>
-    </td>
-    <td align="center" valign="top" width="96">
-      <a href="https://github.com/jpguz"><img src="https://avatars.githubusercontent.com/u/523759?v=4&s=128" width="64" height="64" alt="jpguz"><br><sub>jpguz</sub></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/Angelwolf97"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/people/champion-Angelwolf97.svg" width="152" alt="Angelwolf97"></a>
+</p>
 
-#### Past sponsors
+<h4 align="center">Backers</h4>
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="180">
-      <a href="https://github.com/Borsckor"><img src="https://avatars.githubusercontent.com/u/131564239?v=4&s=192" width="96" height="96" alt="Borsckor"><br><b>Borsckor</b></a>
-    </td>
-    <td align="center" valign="top" width="180">
-      <a href="https://github.com/taka0405"><img src="https://avatars.githubusercontent.com/u/54236769?v=4&s=192" width="96" height="96" alt="taka0405"><br><b>taka0405</b></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/ThudMackie"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/people/backer-ThudMackie.svg" width="104" alt="ThudMackie"></a>
+  <a href="https://github.com/Mryhc"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/people/backer-Mryhc.svg" width="104" alt="Mryhc"></a>
+  <a href="https://github.com/jpguz"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/people/backer-jpguz.svg" width="104" alt="jpguz"></a>
+</p>
+
+<h4 align="center">Past sponsors</h4>
+
+<p align="center">
+  <a href="https://github.com/Borsckor"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/people/past-Borsckor.svg" width="120" alt="Borsckor"></a>
+  <a href="https://github.com/taka0405"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/people/past-taka0405.svg" width="120" alt="taka0405"></a>
+</p>
 
 <!-- sponsors:end -->
 
-#### What sponsors get
+### Become a sponsor
 
-- $5 a month (Backer): your name and avatar in this list, in all three extension READMEs.
-- $15 a month (Champion): the biggest personal card in this section (your avatar, your name in bold, a short message and a link to you) and your name in the thank-you line of every release's notes.
-- $100 a month (Sponsor), for an app, game, tool or company: your logo, one line and one link at the top of this section, marked "Sponsor", and the same line in every release's notes and its Ko-fi post. Also a card on my [free games page](https://svitspindler.com/free-games). At most three at a time. I review each one first; the tier lists what I don't accept.
-- $50 once, through [GitHub Sponsors](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme) or [PayPal](https://www.paypal.com/donate/?hosted_button_id=4WXEWMN3QGLGY): a card under Past sponsors, with a short message and a link.
+My extensions are free, and they never show sponsors. Sponsors pay for the time it takes to keep them working. You are credited in the READMEs of all three.
 
-Send your message and link, or your logo for the Sponsor tier, through the [contact form](https://svitspindler.com/contact) or in the PayPal note. I review each one before adding it.
+| Tier | What you get |
+|---|---|
+| **Backer**<br>$5&nbsp;a&nbsp;month | Your picture and name under Backers |
+| **Champion**<br>$15&nbsp;a&nbsp;month | A bigger picture under Champions, with a short message and a link to you, and a thank-you in every release's notes |
+| **Sponsor**<br>$100&nbsp;a&nbsp;month | For an app, game, tool or company: your logo, one line and a link at the top of the list and in every release's notes and its Ko-fi post. At most three at a time |
+| **Big thanks**<br>$50&nbsp;once | Your picture under Past sponsors for good, with a short message and a link. Also through [PayPal](https://www.paypal.com/donate/?hosted_button_id=4WXEWMN3QGLGY) |
+
+**[Choose a tier on GitHub Sponsors](https://github.com/sponsors/spin311?metadata_source=MicrosoftRewardsWebsite-readme)**
+
+Send your message, link or logo through the [contact form](https://svitspindler.com/contact) or in the PayPal note. I read each one before adding it. For the Sponsor tier, ask first: I review every sponsor, and the tier lists what I don't accept.
 
 ## Project structure
 
