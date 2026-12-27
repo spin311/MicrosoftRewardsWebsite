@@ -65,6 +65,14 @@ Thank you to everyone who sponsors these extensions. [Become a sponsor](https://
 
 <table>
   <tr>
+    <td align="center" valign="top" width="200">
+      <a href="https://github.com/Angelwolf97"><img src="https://avatars.githubusercontent.com/u/30162017?v=4&s=240" width="120" height="120" alt="Angelwolf97"><br><b>Angelwolf97</b></a>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
     <td align="center" valign="top" width="96">
       <a href="https://github.com/ThudMackie"><img src="https://avatars.githubusercontent.com/u/354200217?v=4&s=128" width="64" height="64" alt="ThudMackie"><br><sub>ThudMackie</sub></a>
     </td>
