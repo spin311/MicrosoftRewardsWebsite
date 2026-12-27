@@ -6,6 +6,10 @@ A browser extension that completes your daily Microsoft Rewards tasks: Bing sear
 
 [Chrome Web Store](https://chromewebstore.google.com/detail/microsoft-automatic-rewar/ocmmbfdhomnkljmjkmafegefcgcfkefo?utm_source=MicrosoftRewardsWebsite-readme) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/microsoft-automatic-rewards/?utm_source=MicrosoftRewardsWebsite-readme) · [Android app](https://play.google.com/store/apps/details?id=com.spin311.microsoft_automatic_rewards&referrer=utm_source%3DMicrosoftRewardsWebsite-readme)
 
+<!-- sponsor-line:start -->
+<sub>Sponsored by <a href="https://store.steampowered.com/app/3422100/Neon_Hyperdrive/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=sponsor&amp;utm_content=spin311">Neon Hyperdrive</a> (a game on Steam) · <a href="#become-a-sponsor">Become a sponsor</a></sub>
+<!-- sponsor-line:end -->
+
 ### Use at your own risk
 
 Microsoft's Rewards terms prohibit bots and automated searches. Microsoft can limit or suspend accounts and void points. This extension only opens Bing searches in your own browser, but that does not make it allowed. Use it knowing the risk.
