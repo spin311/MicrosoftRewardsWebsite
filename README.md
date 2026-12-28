@@ -54,9 +54,8 @@ I maintain Search automatic rewards in my spare time. Sponsorships and donations
 <h4 align="center">Sponsors</h4>
 
 <p align="center">
-  <a href="https://store.steampowered.com/app/3422100/Neon_Hyperdrive/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=sponsor&amp;utm_content=spin311"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/neon-hyperdrive-dark.png"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/neon-hyperdrive.png" height="80" alt="Neon Hyperdrive"></picture></a><br>
+  <a href="https://store.steampowered.com/app/3422100/Neon_Hyperdrive/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=sponsor&amp;utm_content=spin311"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/neon-hyperdrive-banner.png" width="640" alt="Neon Hyperdrive"></a><br>
   <b>Neon Hyperdrive</b> · a game on Steam<br>
-  An action game where every level is a playable music video.<br>
   <a href="https://store.steampowered.com/app/3422100/Neon_Hyperdrive/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=sponsor&amp;utm_content=spin311"><img src="https://img.shields.io/badge/Wishlist%20on%20Steam-1b2838?style=for-the-badge&amp;logo=steam&amp;logoColor=white" alt="Wishlist on Steam"></a>
 </p>
 
