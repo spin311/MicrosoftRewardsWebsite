@@ -1,4 +1,6 @@
 import { defineContentScript } from '#imports';
+import { StorageValues } from '@/entrypoints/enums/storageValues';
+import { getStorageItem } from '@/entrypoints/hooks/useStorage';
 import { getRndInteger, wait } from '@/entrypoints/utils/helpers';
 import { oncePerPageRun } from '@/entrypoints/utils/oncePerPageRun';
 
@@ -18,6 +20,8 @@ export default defineContentScript({
     matches: ['https://www.bing.com/search*'],
     async main() {
         if (!new URLSearchParams(location.search).has('marAuto')) return;
+        // Any page can link to a search with the marker, so the setting decides too.
+        if (await getStorageItem<boolean>('openFirstResult', StorageValues.SYNC) !== true) return;
         if (!oncePerPageRun('_marFirstResultClicked')) return;
 
         const first = await waitForFirstResult();
