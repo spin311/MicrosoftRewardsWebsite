@@ -21,6 +21,18 @@ describe('getReviewUrl', () => {
         );
     });
 
+    it('returns the Edge Add-ons listing for the Edge store id', () => {
+        expect(getReviewUrl({ isFirefox: false, extensionId: 'eakomianbclbnbjfjebpfmbgmjdccoim' })).toBe(
+            'https://microsoftedge.microsoft.com/addons/detail/eakomianbclbnbjfjebpfmbgmjdccoim'
+        );
+    });
+
+    it('returns the Opera add-ons listing for the Opera store id', () => {
+        expect(getReviewUrl({ isFirefox: false, extensionId: 'iechiifplcidbahahodkgcahechklcli' })).toBe(
+            'https://addons.opera.com/extensions/details/app_id/iechiifplcidbahahodkgcahechklcli'
+        );
+    });
+
     it('returns null for an unpacked or sideloaded Chromium copy', () => {
         expect(getReviewUrl({ isFirefox: false, extensionId: 'abcdefghijklmnopabcdefghijklmnop' })).toBeNull();
     });
