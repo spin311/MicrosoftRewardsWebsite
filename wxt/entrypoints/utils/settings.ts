@@ -4,6 +4,10 @@ export const DEFAULTS = {
     active: true,
     // Off: the tasks run only from the popup's button.
     autoRun: true,
+    // Optional local time window for automatic runs. 00:00 to 00:00 means any
+    // time, so installs from before this setting keep their previous behavior.
+    autoRunStart: '00:00',
+    autoRunEnd: '00:00',
     autoDaily: true,
     accountLevel: 'member',
     timeout: 60,

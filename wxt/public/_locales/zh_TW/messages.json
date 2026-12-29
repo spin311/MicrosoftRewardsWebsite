@@ -89,13 +89,34 @@
     "message": "每天自動執行"
   },
   "autoRunInfo": {
-    "message": "每天執行一次上面的任務：在瀏覽器開啟時，或瀏覽器一直開著時在新的一天開始後 6 小時內。關閉時，只有按下「$button$」才會執行。",
+    "message": "每天只在下方本地時段內啟動一次上面的任務。關閉時，只有按下「$button$」才會執行。",
     "placeholders": {
       "button": {
         "content": "$1",
         "example": "Get rewards"
       }
     }
+  },
+  "autoRunWindowLabel": {
+    "message": "自動執行時段"
+  },
+  "autoRunWindowInfo": {
+    "message": "自動執行只會在這個本地時段內啟動。兩個時間都設為 00:00 表示不限時間；按下「$button$」仍可隨時手動執行。",
+    "placeholders": {
+      "button": {
+        "content": "$1",
+        "example": "Get rewards"
+      }
+    }
+  },
+  "autoRunWindowFromLabel": {
+    "message": "開始"
+  },
+  "autoRunWindowToLabel": {
+    "message": "結束"
+  },
+  "autoRunWindowInvalid": {
+    "message": "結束時間必須晚於開始時間。"
   },
   "signInHint": {
     "message": "請先在此瀏覽器登入 Microsoft，否則搜尋不會獲得點數。"

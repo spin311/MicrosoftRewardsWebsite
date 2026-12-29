@@ -620,6 +620,120 @@ describe('once-a-day check', () => {
   });
 });
 
+describe('auto-run time window', () => {
+  beforeEach(() => {
+    fakeBrowser.reset();
+    vi.restoreAllMocks();
+    stubLifecycleApis();
+    vi.useFakeTimers();
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('does not run before the window and arms the check for its start', async () => {
+    vi.setSystemTime(new Date(2026, 11, 24, 7, 0));
+    const urls = trackCreatedTabs();
+    await seed({ autoRunStart: '08:00', autoRunEnd: '17:00' });
+
+    await handleStartup();
+    await flushPendingWork();
+
+    expect(urls).toEqual([]);
+    expect(await getStorageItem('lastOpened', StorageValues.SYNC)).toBeNull();
+    const alarm = await fakeBrowser.alarms.get('dailyCheck');
+    expect(alarm?.scheduledTime).toBe(new Date(2026, 11, 24, 8, 0).getTime());
+  });
+
+  it('runs inside the window and schedules the next day at its start', async () => {
+    vi.setSystemTime(new Date(2026, 11, 24, 9, 0));
+    const urls = trackCreatedTabs();
+    await seed({ autoRunStart: '08:00', autoRunEnd: '17:00' });
+
+    await handleStartup();
+    await flushPendingWork();
+
+    expect(urls).toContain(DASHBOARD_URL);
+    expect(urls.some((url) => url.startsWith('https://www.bing.com/search?q='))).toBe(true);
+    expect(await getStorageItem('lastOpened', StorageValues.SYNC)).toBe('2026-12-24');
+    const alarm = await fakeBrowser.alarms.get('dailyCheck');
+    expect(alarm?.scheduledTime).toBe(new Date(2026, 11, 25, 8, 0).getTime());
+  });
+
+  it('does not run after the window and arms the check for the next day', async () => {
+    vi.setSystemTime(new Date(2026, 11, 24, 18, 0));
+    const urls = trackCreatedTabs();
+    await seed({ autoRunStart: '08:00', autoRunEnd: '17:00' });
+
+    await handleStartup();
+    await flushPendingWork();
+
+    expect(urls).toEqual([]);
+    expect(await getStorageItem('lastOpened', StorageValues.SYNC)).toBeNull();
+    const alarm = await fakeBrowser.alarms.get('dailyCheck');
+    expect(alarm?.scheduledTime).toBe(new Date(2026, 11, 25, 8, 0).getTime());
+  });
+
+  it('still runs at any time when the window is the 00:00-00:00 default', async () => {
+    vi.setSystemTime(new Date(2026, 11, 24, 3, 0));
+    const urls = trackCreatedTabs();
+    await seed({});
+
+    await handleStartup();
+    await flushPendingWork();
+
+    expect(urls).toContain(DASHBOARD_URL);
+  });
+
+  it('does not run or arm a check for an invalid window', async () => {
+    vi.setSystemTime(new Date(2026, 11, 24, 12, 0));
+    const urls = trackCreatedTabs();
+    await seed({ autoRunStart: '17:00', autoRunEnd: '08:00' });
+
+    await handleStartup();
+    await flushPendingWork();
+
+    expect(urls).toEqual([]);
+    expect(await fakeBrowser.alarms.get('dailyCheck')).toBeUndefined();
+  });
+
+  it('skips the daily-check alarm outside the window without marking the day done', async () => {
+    vi.setSystemTime(new Date(2026, 11, 24, 7, 0));
+    const urls = trackCreatedTabs();
+    await seed({ autoRunStart: '08:00', autoRunEnd: '17:00', lastOpened: '2026-12-23' });
+
+    await handleDailyCheckAlarm({ name: 'dailyCheck' });
+    await flushPendingWork();
+
+    expect(urls).toEqual([]);
+    expect(await getStorageItem('lastOpened', StorageValues.SYNC)).toBe('2026-12-23');
+  });
+
+  it('runs the daily-check alarm when it fires at the window start', async () => {
+    vi.setSystemTime(new Date(2026, 11, 24, 8, 0));
+    const urls = trackCreatedTabs();
+    await seed({ autoRunStart: '08:00', autoRunEnd: '17:00', lastOpened: '2026-12-23' });
+
+    await handleDailyCheckAlarm({ name: 'dailyCheck' });
+    await flushPendingWork();
+
+    expect(urls).toContain(DASHBOARD_URL);
+    expect(await getStorageItem('lastOpened', StorageValues.SYNC)).toBe('2026-12-24');
+  });
+
+  it('moves an existing alarm when the window changes', async () => {
+    vi.setSystemTime(new Date(2026, 11, 24, 7, 0));
+    await seed({ autoRunStart: '08:00', autoRunEnd: '17:00' });
+    await fakeBrowser.alarms.create('dailyCheck', {
+      when: new Date(2026, 11, 24, 9, 0).getTime(),
+      periodInMinutes: 360,
+    });
+
+    await scheduleDailyCheckAlarm(true);
+
+    const alarm = await fakeBrowser.alarms.get('dailyCheck');
+    expect(alarm?.scheduledTime).toBe(new Date(2026, 11, 24, 8, 0).getTime());
+  });
+});
+
 describe('install with settings already synced from another computer', () => {
   beforeEach(() => {
     fakeBrowser.reset();
@@ -639,5 +753,7 @@ describe('install with settings already synced from another computer', () => {
     expect(await getStorageItem('searches', StorageValues.SYNC)).toBe(20);
     expect(await getStorageItem('timeout', StorageValues.SYNC)).toBe(60);
     expect(await getStorageItem('autoRun', StorageValues.SYNC)).toBe(true);
+    expect(await getStorageItem('autoRunStart', StorageValues.SYNC)).toBe('00:00');
+    expect(await getStorageItem('autoRunEnd', StorageValues.SYNC)).toBe('00:00');
   });
 });

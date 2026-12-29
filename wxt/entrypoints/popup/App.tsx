@@ -11,6 +11,7 @@ import AccountLevelSelect from '@/entrypoints/components/AccountLevelSelect';
 import ManualClaimButton from '@/entrypoints/components/ManualClaimButton';
 import SearchProgressBar from '@/entrypoints/components/SearchProgressBar';
 import ToggleRow from '@/entrypoints/components/ToggleRow';
+import AutoRunRow from '@/entrypoints/components/AutoRunRow';
 import ReviewPromptCard from '@/entrypoints/components/ReviewPromptCard';
 import SponsorMilestoneCard from '@/entrypoints/components/SponsorMilestoneCard';
 import PhoneAppTile from '@/entrypoints/components/PhoneAppTile';
@@ -30,7 +31,6 @@ const CROSS_PROMO_LINK = getCrossPromoLink(import.meta.env.FIREFOX);
 
 function App() {
     const [active, setActive] = useStorage<boolean>('active', DEFAULTS.active, StorageValues.SYNC);
-    const [autoRun, setAutoRun] = useStorage<boolean>('autoRun', DEFAULTS.autoRun, StorageValues.SYNC);
     const [autoDaily, setAutoDaily] = useStorage<boolean>('autoDaily', DEFAULTS.autoDaily, StorageValues.SYNC);
     const [searches, setSearches] = useStorage<number>('searches', DEFAULTS.searches, StorageValues.SYNC);
     const [timeout, setTimeoutValue] = useStorage<number>('timeout', DEFAULTS.timeout, StorageValues.SYNC);
@@ -118,8 +118,7 @@ function App() {
                                info={t('dailySetInfo')} />
                     <ToggleRow id="claimPoints" label={t('claimPointsLabel')} checked={claimPoints} onChange={setClaimPoints}
                                info={t('claimPointsInfo')} />
-                    <ToggleRow id="autoRun" label={t('autoRunLabel')} checked={autoRun} onChange={setAutoRun}
-                               info={t('autoRunInfo', t('getRewardsButton'))} />
+                    <AutoRunRow />
                 </section>
 
                 <section className="card" aria-labelledby="settings-title">
