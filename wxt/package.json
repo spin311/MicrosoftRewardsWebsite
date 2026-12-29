@@ -32,6 +32,9 @@
   "overrides": {
     "adm-zip": "^0.6.1",
     "esbuild": "^0.28.1",
+    "htmlparser2": {
+      "domutils": "^4.1.0"
+    },
     "shell-quote": "^1.9.0",
     "tmp": "^0.2.6",
     "uuid": "^11.1.1"
