@@ -89,13 +89,34 @@
     "message": "每天自动运行"
   },
   "autoRunInfo": {
-    "message": "每天运行一次上面的任务：在浏览器打开时，或浏览器一直开着时在新一天开始后 6 小时内。关闭时，只有点击“$button$”才会运行。",
+    "message": "每天只在下方本地时间段内启动一次上面的任务。关闭时，只有点击“$button$”才会运行。",
     "placeholders": {
       "button": {
         "content": "$1",
         "example": "Get rewards"
       }
     }
+  },
+  "autoRunWindowLabel": {
+    "message": "自动运行时间段"
+  },
+  "autoRunWindowInfo": {
+    "message": "自动运行只会在这个本地时间段内启动。两个时间都设为 00:00 表示不限时间；点击“$button$”仍可随时手动运行。",
+    "placeholders": {
+      "button": {
+        "content": "$1",
+        "example": "Get rewards"
+      }
+    }
+  },
+  "autoRunWindowFromLabel": {
+    "message": "开始"
+  },
+  "autoRunWindowToLabel": {
+    "message": "结束"
+  },
+  "autoRunWindowInvalid": {
+    "message": "结束时间必须晚于开始时间。"
   },
   "signInHint": {
     "message": "请先在此浏览器中登录 Microsoft，否则搜索不会获得积分。"

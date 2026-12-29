@@ -11,6 +11,7 @@ import { withSiteLanguage } from '@/entrypoints/utils/siteLanguage';
 import { openDailyRewards } from './dailyRewards';
 import { startSearches, stopSearches } from './searchRunner';
 import { clearTrackedTabs } from './tabCleanup';
+import { isAutoRunWindowValid, isWithinAutoRunWindow, nextAutoRunWindowStart } from '@/entrypoints/utils/autoRunWindow';
 
 const WEBSITE_URL = 'https://svitspindler.com/microsoft-automatic-rewards?welcome=1';
 const EXTENSION_NAME = 'Microsoft Automatic Rewards';
@@ -83,8 +84,15 @@ export function checkLastOpened(): Promise<void> {
 
 async function runIfNewDay(): Promise<void> {
     const now = new Date();
-    const s = await getStorageItems(['lastOpened', 'autoRun'], StorageValues.SYNC);
+    const s = await getStorageItems(['lastOpened', 'autoRun', 'autoRunStart', 'autoRunEnd'], StorageValues.SYNC);
     if (!(s.autoRun ?? DEFAULTS.autoRun) || isSameLocalDay(s.lastOpened, now)) return;
+    // Leave lastOpened untouched outside the window: the daily-check alarm will
+    // come around again, and a later run inside the window must still happen.
+    if (!isWithinAutoRunWindow(
+        now,
+        s.autoRunStart ?? DEFAULTS.autoRunStart,
+        s.autoRunEnd ?? DEFAULTS.autoRunEnd,
+    )) return;
     await runRewards();
     await setStorageItem('lastOpened', localDay(now), StorageValues.SYNC);
 }
@@ -108,18 +116,37 @@ export function isDailyCheckAlarm(name: string): boolean {
 // Armed only while the daily run and at least one task are on, so a fully disabled
 // extension is not woken every few hours for nothing — the same discipline
 // tabCleanup uses for its sweep alarm.
-export async function scheduleDailyCheckAlarm(): Promise<void> {
-    const s = await getStorageItems(['autoRun', 'active', 'autoDaily', 'claimPoints'], StorageValues.SYNC);
+export async function scheduleDailyCheckAlarm(forceReschedule = false): Promise<void> {
+    const s = await getStorageItems(
+        ['autoRun', 'active', 'autoDaily', 'claimPoints', 'autoRunStart', 'autoRunEnd'],
+        StorageValues.SYNC
+    );
+    const start = s.autoRunStart ?? DEFAULTS.autoRunStart;
+    const end = s.autoRunEnd ?? DEFAULTS.autoRunEnd;
     const hasTaskOn =
         (s.active ?? DEFAULTS.active) ||
         (s.autoDaily ?? DEFAULTS.autoDaily) ||
         (s.claimPoints ?? DEFAULTS.claimPoints);
-    const isEnabled = (s.autoRun ?? DEFAULTS.autoRun) && hasTaskOn;
+    const isEnabled = (s.autoRun ?? DEFAULTS.autoRun) && hasTaskOn && isAutoRunWindowValid(start, end);
     if (isEnabled) {
+        // A changed time window has to move the first fire; the storage watcher
+        // asks for that explicitly, while ordinary worker starts keep the alarm.
+        if (forceReschedule) await browser.alarms.clear(DAILY_CHECK_ALARM);
         // This runs on every worker start, and re-creating an alarm restarts its
         // countdown, so one that is already armed keeps its schedule.
         if (!(await browser.alarms.get(DAILY_CHECK_ALARM))) {
-            browser.alarms.create(DAILY_CHECK_ALARM, { periodInMinutes: DAILY_CHECK_PERIOD_MINUTES });
+            const windowStart = nextAutoRunWindowStart(new Date(), start, end);
+            if (windowStart) {
+                // Starting the periodic alarm at the window's opening means a
+                // window shorter than the six-hour period is still hit, and the
+                // 24-hour day keeps every later first fire at the same time.
+                browser.alarms.create(DAILY_CHECK_ALARM, {
+                    when: windowStart.getTime(),
+                    periodInMinutes: DAILY_CHECK_PERIOD_MINUTES,
+                });
+            } else {
+                browser.alarms.create(DAILY_CHECK_ALARM, { periodInMinutes: DAILY_CHECK_PERIOD_MINUTES });
+            }
         }
     } else {
         await browser.alarms.clear(DAILY_CHECK_ALARM);
@@ -139,6 +166,8 @@ export function watchDailyFeatureToggles(): void {
     storage.watch<boolean>('sync:active', () => void scheduleDailyCheckAlarm());
     storage.watch<boolean>('sync:autoDaily', () => void scheduleDailyCheckAlarm());
     storage.watch<boolean>('sync:claimPoints', () => void scheduleDailyCheckAlarm());
+    storage.watch<string>('sync:autoRunStart', () => void scheduleDailyCheckAlarm(true));
+    storage.watch<string>('sync:autoRunEnd', () => void scheduleDailyCheckAlarm(true));
 }
 
 // Tells the website who uninstalled (version, browser, language, install date).

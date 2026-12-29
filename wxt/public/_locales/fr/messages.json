@@ -89,13 +89,34 @@
     "message": "Lancer chaque jour"
   },
   "autoRunInfo": {
-    "message": "Lance les tâches ci-dessus une fois par jour : à l’ouverture du navigateur, ou dans les 6 h d’un nouveau jour s’il reste ouvert. Désactivé, elles ne se lancent qu’avec « $button$ ».",
+    "message": "Lance les tâches ci-dessus une fois par jour, uniquement si elles démarrent dans la plage horaire locale ci-dessous. Désactivé, elles ne se lancent qu’avec « $button$ ».",
     "placeholders": {
       "button": {
         "content": "$1",
         "example": "Get rewards"
       }
     }
+  },
+  "autoRunWindowLabel": {
+    "message": "Plage d’exécution automatique"
+  },
+  "autoRunWindowInfo": {
+    "message": "Les exécutions automatiques ne démarrent que dans cette plage horaire locale. Mettez les deux heures à 00:00 pour autoriser n’importe quelle heure ; « $button$ » fonctionne toujours en dehors.",
+    "placeholders": {
+      "button": {
+        "content": "$1",
+        "example": "Get rewards"
+      }
+    }
+  },
+  "autoRunWindowFromLabel": {
+    "message": "Début"
+  },
+  "autoRunWindowToLabel": {
+    "message": "Fin"
+  },
+  "autoRunWindowInvalid": {
+    "message": "L’heure de fin doit être postérieure à l’heure de début."
   },
   "signInHint": {
     "message": "Connectez-vous d’abord à Microsoft dans ce navigateur, sinon les recherches ne rapportent rien."

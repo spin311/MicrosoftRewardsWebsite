@@ -89,13 +89,34 @@
     "message": "Ejecutar cada día"
   },
   "autoRunInfo": {
-    "message": "Hace las tareas de arriba una vez al día: al abrir el navegador o, si sigue abierto, en las 6 h siguientes al cambio de día. Desactivado, solo se hacen al pulsar $button$.",
+    "message": "Hace las tareas de arriba una vez al día, solo si empiezan dentro de la franja horaria local de abajo. Desactivado, solo se hacen al pulsar $button$.",
     "placeholders": {
       "button": {
         "content": "$1",
         "example": "Get rewards"
       }
     }
+  },
+  "autoRunWindowLabel": {
+    "message": "Franja de ejecución automática"
+  },
+  "autoRunWindowInfo": {
+    "message": "Las ejecuciones automáticas solo empiezan dentro de esta franja horaria local. Pon ambas horas en 00:00 para permitir cualquier hora; $button$ sigue funcionando fuera de ella.",
+    "placeholders": {
+      "button": {
+        "content": "$1",
+        "example": "Get rewards"
+      }
+    }
+  },
+  "autoRunWindowFromLabel": {
+    "message": "Inicio"
+  },
+  "autoRunWindowToLabel": {
+    "message": "Fin"
+  },
+  "autoRunWindowInvalid": {
+    "message": "La hora de fin debe ser posterior a la de inicio."
   },
   "signInHint": {
     "message": "Primero inicia sesión en Microsoft en este navegador; si no, las búsquedas no dan puntos."

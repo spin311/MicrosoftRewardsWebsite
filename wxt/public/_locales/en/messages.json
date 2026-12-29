@@ -95,11 +95,34 @@
     "description": "Switch in the popup's Daily tasks card, below the tasks. Off: the tasks run only from the main button. One line, about 28 characters."
   },
   "autoRunInfo": {
-    "message": "Runs the tasks above once a day: when the browser opens, or within 6 hours of a new day if it stays open. While off, they run only when you press $button$.",
-    "description": "Tooltip on the Run automatically switch. $button$ is the main button's text.",
+    "message": "Runs the tasks above once a day, only starting inside the local time window below. While off, they run only when you press $button$.",
+    "description": "Explanation in the auto-run time window panel. $button$ is the main button's text.",
     "placeholders": {
       "button": { "content": "$1", "example": "Get rewards" }
     }
+  },
+  "autoRunWindowLabel": {
+    "message": "Auto-run time window",
+    "description": "Clock button label and heading of the auto-run time window panel. Keep it short; it sits in the Daily tasks card."
+  },
+  "autoRunWindowInfo": {
+    "message": "Automatic runs only start inside this local time window. Set both times to 00:00 to allow any time; $button$ still runs them outside it.",
+    "description": "Explanation under the auto-run window time fields. $button$ is the main button's text.",
+    "placeholders": {
+      "button": { "content": "$1", "example": "Get rewards" }
+    }
+  },
+  "autoRunWindowFromLabel": {
+    "message": "Start",
+    "description": "Label above the start-time field in the auto-run time window panel."
+  },
+  "autoRunWindowToLabel": {
+    "message": "End",
+    "description": "Label above the end-time field in the auto-run time window panel."
+  },
+  "autoRunWindowInvalid": {
+    "message": "End time must be later than start time.",
+    "description": "Warning shown when the auto-run window's end time is earlier than or equal to its start time (except 00:00 to 00:00, which means any time)."
   },
   "signInHint": {
     "message": "Sign in to Microsoft in this browser first, or searches earn no points.",

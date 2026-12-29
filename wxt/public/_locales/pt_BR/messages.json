@@ -89,13 +89,34 @@
     "message": "Executar todo dia"
   },
   "autoRunInfo": {
-    "message": "Faz as tarefas acima uma vez por dia: ao abrir o navegador ou, se ele ficar aberto, até 6 h após a virada do dia. Desligado, elas só rodam quando você clica em $button$.",
+    "message": "Faz as tarefas acima uma vez por dia, só começando dentro da janela de horário local abaixo. Desligado, elas só rodam quando você clica em $button$.",
     "placeholders": {
       "button": {
         "content": "$1",
         "example": "Get rewards"
       }
     }
+  },
+  "autoRunWindowLabel": {
+    "message": "Janela de execução automática"
+  },
+  "autoRunWindowInfo": {
+    "message": "As execuções automáticas só começam dentro desta janela de horário local. Defina os dois horários como 00:00 para permitir qualquer hora; $button$ continua funcionando fora dela.",
+    "placeholders": {
+      "button": {
+        "content": "$1",
+        "example": "Get rewards"
+      }
+    }
+  },
+  "autoRunWindowFromLabel": {
+    "message": "Início"
+  },
+  "autoRunWindowToLabel": {
+    "message": "Fim"
+  },
+  "autoRunWindowInvalid": {
+    "message": "O horário de término deve ser posterior ao de início."
   },
   "signInHint": {
     "message": "Primeiro entre na sua conta Microsoft neste navegador, senão as pesquisas não dão pontos."
