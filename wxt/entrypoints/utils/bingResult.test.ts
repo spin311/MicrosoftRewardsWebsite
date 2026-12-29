@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing';
 import { StorageValues } from '@/entrypoints/enums/storageValues';
 import { setStorageItem } from '@/entrypoints/hooks/useStorage';
-import bingResult from './bingResult.content';
+import bingResult from '@/entrypoints/bingResult.content';
 
 const assign = vi.fn();
 
