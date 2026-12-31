@@ -71,6 +71,7 @@ I maintain Search automatic rewards in my spare time. Sponsorships and donations
   <a href="https://github.com/ThudMackie"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/people/backer-ThudMackie.svg" width="104" alt="ThudMackie"></a>
   <a href="https://github.com/Mryhc"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/people/backer-Mryhc.svg" width="104" alt="Mryhc"></a>
   <a href="https://github.com/jpguz"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/people/backer-jpguz.svg" width="104" alt="jpguz"></a>
+  <a href="https://github.com/NorbertSandor"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/people/backer-NorbertSandor.svg" width="104" alt="NorbertSandor"></a>
 </p>
 
 <h4 align="center">Past sponsors</h4>
