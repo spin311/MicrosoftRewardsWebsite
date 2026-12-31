@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'wxt';
 
-// The MIT License requires its copyright and permission notice to ship with every copy,
+// The GPL requires a copy of the license to ship with every copy of the program,
 // so the single repo-root LICENSE is copied into each build and the sources zip.
 const LICENSE_PATH = resolve(__dirname, '../LICENSE');
 // Sources are zipped from this folder, so the license is staged here for the zip only.
